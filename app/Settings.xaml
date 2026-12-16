@@ -1,0 +1,489 @@
+<?xml version="1.0" ?>
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="ChatGPT Winter · Kontrol paneli"
+    Width="440"
+    Height="705"
+    WindowStyle="None"
+    ResizeMode="NoResize"
+    AllowsTransparency="True"
+    Background="Transparent"
+    WindowStartupLocation="CenterScreen"
+    ShowInTaskbar="True"
+    FontFamily="Montserrat, SF Pro Text, SF Pro, Segoe UI"
+    FontSize="13"
+    Foreground="#F8F8FA"
+    UseLayoutRounding="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#CF293C"/>
+        <SolidColorBrush x:Key="Muted" Color="#B4B4BA"/>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F8F8FA"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#C5BFC3"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="2,12,0,6"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#F8F8FA"/>
+            <Setter Property="Background" Value="#38383C"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="Surface"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="9"
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.83"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.65"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#FFADB6"/>
+                                <Setter TargetName="Surface" Property="BorderThickness" Value="1"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ToggleButton">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="TrackSurface" Background="#48434A" CornerRadius="13" Padding="3">
+                            <Ellipse x:Name="Knob" Fill="#F7F4F5" Width="20" Height="20" HorizontalAlignment="Left"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter
+                                    TargetName="TrackSurface"
+                                    Property="Background"
+                                    Value="{StaticResource Accent}"/>
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TrackSurface" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="TrackSurface" Property="BorderBrush" Value="#FFADB6"/>
+                                <Setter TargetName="TrackSurface" Property="BorderThickness" Value="1"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="TrackSurface" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TrackFill" TargetType="RepeatButton">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Border Background="Transparent" Height="24">
+                            <Border
+                                Background="{TemplateBinding Background}"
+                                Height="4"
+                                CornerRadius="2"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="Height" Value="27"/>
+            <Setter Property="IsMoveToPointEnabled" Value="True"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Height="27">
+                            <Track
+                                x:Name="PART_Track"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                Minimum="{TemplateBinding Minimum}"
+                                Maximum="{TemplateBinding Maximum}"
+                                Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton
+                                        Style="{StaticResource TrackFill}"
+                                        Background="{StaticResource Accent}"
+                                        Command="Slider.DecreaseLarge"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton
+                                        Style="{StaticResource TrackFill}"
+                                        Background="#4C474C"
+                                        Command="Slider.IncreaseLarge"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="19" Height="19">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse Fill="#F7F4F5" Stroke="#D9C8CE" StrokeThickness="0.5"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="#29292D"/>
+            <Setter Property="CornerRadius" Value="13"/>
+            <Setter Property="Padding" Value="14,9"/>
+        </Style>
+    </Window.Resources>
+    <Border Background="#1C1C1F" BorderBrush="#414145" BorderThickness="1" CornerRadius="20" Padding="20,14,20,15">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid x:Name="Header" Margin="0,0,0,13">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid
+                    x:Name="DragArea"
+                    Background="Transparent"
+                    Cursor="SizeAll"
+                    ToolTip="Paneli taşımak için sürükle"
+                    Margin="0,0,6,0">
+                    <StackPanel Orientation="Horizontal" IsHitTestVisible="False">
+                        <Border Width="38" Height="38" CornerRadius="12" Background="#CF293C" Margin="0,0,11,0">
+                            <TextBlock
+                                Text="❄"
+                                FontFamily="Segoe UI Symbol"
+                                FontSize="23"
+                                HorizontalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Text="che studios"
+                                FontFamily="SF Pro Display, SF Pro Text, SF Pro, Montserrat, Segoe UI"
+                                FontSize="21"
+                                FontWeight="Bold"/>
+                            <TextBlock
+                                x:Name="VersionLabel"
+                                Text="CHATGPT WINTER  ·  0.11"
+                                FontSize="10"
+                                Foreground="#C2B9BE"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <Button
+                    x:Name="CloseButton"
+                    Grid.Column="1"
+                    Content="×"
+                    FontSize="21"
+                    Width="34"
+                    Height="34"
+                    Padding="0"
+                    Background="#38383C"
+                    ToolTip="Paneli gizle"/>
+            </Grid>
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border CornerRadius="11" Background="#2C2C30" Padding="3" Margin="0,0,0,11">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="EffectsTab" Content="Efektler" Background="#B92438" Margin="0,0,2,0"/>
+                        <Button
+                            x:Name="AdvancedTab"
+                            Grid.Column="1"
+                            Content="Gelişmiş"
+                            Background="#2C2C30"
+                            Margin="2,0,0,0"/>
+                    </Grid>
+                </Border>
+                <ScrollViewer
+                    x:Name="PageScroll"
+                    Grid.Row="1"
+                    VerticalScrollBarVisibility="Hidden"
+                    HorizontalScrollBarVisibility="Disabled"
+                    PanningMode="VerticalOnly">
+                    <Grid>
+                        <StackPanel x:Name="EffectsPage">
+                            <Border
+                                CornerRadius="14"
+                                Padding="14"
+                                Background="#382027"
+                                BorderBrush="#903244"
+                                BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Kış teması" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock
+                                            x:Name="ThemeStatus"
+                                            Style="{StaticResource Caption}"
+                                            Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                    <ToggleButton
+                                        x:Name="ThemeSwitch"
+                                        Grid.Column="1"
+                                        AutomationProperties.Name="Kış teması"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="KAR YAĞIŞI" Style="{StaticResource Section}"/>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Kar taneleri" FontWeight="SemiBold"/>
+                                        <ToggleButton
+                                            x:Name="SnowSwitch"
+                                            Grid.Column="1"
+                                            AutomationProperties.Name="Kar taneleri"/>
+                                    </Grid>
+                                    <Border Height="1" Background="#413B41" Margin="0,10,0,10"/>
+                                    <DockPanel>
+                                        <TextBlock Text="Yoğunluk"/>
+                                        <TextBlock
+                                            x:Name="DensityValue"
+                                            DockPanel.Dock="Right"
+                                            HorizontalAlignment="Right"
+                                            Foreground="#FF8792"/>
+                                    </DockPanel>
+                                    <Slider
+                                        x:Name="DensitySlider"
+                                        Minimum="10"
+                                        Maximum="100"
+                                        TickFrequency="5"
+                                        IsSnapToTickEnabled="True"
+                                        SmallChange="5"
+                                        LargeChange="10"
+                                        AutomationProperties.Name="Kar yoğunluğu"/>
+                                    <DockPanel>
+                                        <TextBlock Text="Hafif" Style="{StaticResource Caption}"/>
+                                        <TextBlock
+                                            Text="Yoğun"
+                                            Style="{StaticResource Caption}"
+                                            HorizontalAlignment="Right"/>
+                                    </DockPanel>
+                                    <DockPanel Margin="0,9,0,0">
+                                        <TextBlock Text="Yağış hızı"/>
+                                        <TextBlock
+                                            x:Name="SpeedValue"
+                                            HorizontalAlignment="Right"
+                                            Foreground="#FF8792"/>
+                                    </DockPanel>
+                                    <Slider
+                                        x:Name="SpeedSlider"
+                                        Minimum="50"
+                                        Maximum="150"
+                                        TickFrequency="10"
+                                        IsSnapToTickEnabled="True"
+                                        SmallChange="10"
+                                        LargeChange="20"
+                                        AutomationProperties.Name="Kar yağış hızı"/>
+                                    <DockPanel>
+                                        <TextBlock Text="Yavaş" Style="{StaticResource Caption}"/>
+                                        <TextBlock
+                                            Text="Hızlı"
+                                            Style="{StaticResource Caption}"
+                                            HorizontalAlignment="Right"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="YILBAŞI EFEKTLERİ" Style="{StaticResource Section}"/>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Buzlu üst kenar"/>
+                                        <ToggleButton
+                                            x:Name="FrostSwitch"
+                                            Grid.Column="1"
+                                            AutomationProperties.Name="Buzlu üst kenar"/>
+                                    </Grid>
+                                    <Border Height="1" Background="#413B41" Margin="0,9"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Noel Baba ve geyikler"/>
+                                            <TextBlock
+                                                Text="Tıkla ve hediyeleri düşür"
+                                                Style="{StaticResource Caption}"/>
+                                        </StackPanel>
+                                        <ToggleButton
+                                            x:Name="SantaSwitch"
+                                            Grid.Column="1"
+                                            AutomationProperties.Name="Noel Baba ve geyikler"/>
+                                    </Grid>
+                                    <Button
+                                        x:Name="SantaTest"
+                                        Content="Noel Baba'yı şimdi göster"
+                                        Background="#CF293C"
+                                        Margin="0,12,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel x:Name="AdvancedPage" Visibility="Collapsed">
+                            <TextBlock Text="PERFORMANS VE KONUM" Style="{StaticResource Section}"/>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Düşük güç modu"/>
+                                            <TextBlock x:Name="FpsLabel" Style="{StaticResource Caption}"/>
+                                        </StackPanel>
+                                        <ToggleButton
+                                            x:Name="EcoSwitch"
+                                            Grid.Column="1"
+                                            AutomationProperties.Name="Düşük güç modu"/>
+                                    </Grid>
+                                    <Border Height="1" Background="#413B41" Margin="0,10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock Text="Güçlü PC modu" FontWeight="SemiBold"/>
+                                            <TextBlock
+                                                Text="Kar ve buz, arka planda ChatGPT’nin görünen kısmında kalır. Noel Baba yalnız ChatGPT'de görünür."
+                                                Style="{StaticResource Caption}"/>
+                                        </StackPanel>
+                                        <ToggleButton
+                                            x:Name="StrongSwitch"
+                                            Grid.Column="1"
+                                            AutomationProperties.Name="Güçlü PC modu"/>
+                                    </Grid>
+                                    <Border Height="1" Background="#413B41" Margin="0,10"/>
+                                    <TextBlock
+                                        Text="Ekran taraması yok · Yalnız pencere konumu izlenir."
+                                        TextWrapping="Wrap"
+                                        Style="{StaticResource Caption}"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="DENEYSEL EFEKTLER VE GÜNCELLEME" Style="{StaticResource Section}"/>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,10,0">
+                                            <TextBlock Text="Sohbet kutusu buzlanması" FontWeight="SemiBold"/>
+                                            <TextBlock
+                                                Text="Kutu doğrulanırsa gösterilir; ekran görüntüsü alınmaz."
+                                                Style="{StaticResource Caption}"/>
+                                        </StackPanel>
+                                        <ToggleButton
+                                            x:Name="ComposerSwitch"
+                                            AutomationProperties.Name="Sohbet kutusu buzlanması"
+                                            Grid.Column="1"/>
+                                    </Grid>
+                                    <TextBlock
+                                        x:Name="ComposerStatus"
+                                        Text="ChatGPT bekleniyor"
+                                        Style="{StaticResource Caption}"
+                                        Margin="0,6,0,0"/>
+                                    <Border Height="1" Background="#413B41" Margin="0,10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,10,0">
+                                            <TextBlock Text="Otomatik güncelleme" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="UpdateCaption" Style="{StaticResource Caption}"/>
+                                        </StackPanel>
+                                        <ToggleButton
+                                            x:Name="UpdateSwitch"
+                                            AutomationProperties.Name="Otomatik güncelleme"
+                                            Grid.Column="1"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock
+                                Text="Paneli taşımak için üst başlığı veya kar tanesi simgesini sürükle."
+                                Style="{StaticResource Caption}"
+                                Margin="3,12,3,0"/>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+            <Grid Grid.Row="2" Margin="0,13,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock
+                        Text="che studios"
+                        FontFamily="SF Pro Display, SF Pro Text, SF Pro, Montserrat, Segoe UI"
+                        FontWeight="Bold"
+                        FontSize="15"/>
+                    <TextBlock Text="Ayarlar otomatik kaydedilir." Style="{StaticResource Caption}"/>
+                </StackPanel>
+                <Button x:Name="DoneButton" Grid.Column="1" Content="Bitti" Background="#CF293C" Width="76"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

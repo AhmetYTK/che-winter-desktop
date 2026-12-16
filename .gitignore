@@ -1,0 +1,23 @@
+# Local signing material and credentials
+*.key
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+# Generated releases and builds
+*.exe
+*.msix
+*.msixbundle
+*.msi
+manifest.json
+update-feed.json
+__pycache__/
+obj/
+bin/
+dist/
+*.idle.csv
+winter-metrics.csv
+*.bundle
+.ruff_cache/
+*.log

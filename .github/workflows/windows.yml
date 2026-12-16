@@ -1,0 +1,77 @@
+name: Winter Windows validation
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  composer:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify composer growth, collapse and invalidation
+        run: |
+          python -c "import build; build.compile_overlay('ComposerTest.exe', 'FIXTURE')"
+          if ($LASTEXITCODE) { throw 'Composer fixture build failed' }
+          $failed = @()
+          foreach ($scenario in 'standard','inline','field','extra','attachments','background') {
+            ./ComposerTest.exe $scenario
+            if ($LASTEXITCODE) { $failed += $scenario }
+          }
+          if ($failed.Count) { throw "Failed scenarios: $failed" }
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: go test -v app/manifest.go app/manifest_test.go
+        if: success() || failure()
+      - run: python build.py test
+        if: success() || failure()
+      - run: python build.py store
+        if: success() || failure()
+      - shell: powershell
+        if: success() || failure()
+        run: ./scripts/Smoke.ps1 -Exe ./app/overlay.exe
+      - shell: powershell
+        if: success() || failure()
+        run: ./scripts/Smoke.ps1 -Exe ./dist/Winter.exe
+      - shell: powershell
+        if: success() || failure()
+        run: ./scripts/Overlay-Test.ps1
+      - shell: powershell
+        if: success() || failure()
+        run: ./scripts/Overlay-Test.ps1 -FastSnow
+      - name: Check launcher and MSIX packaging
+        if: always() && !cancelled()
+        run: |
+          python -m pip install Pillow
+          if ($LASTEXITCODE) { throw 'Pillow installation failed' }
+          ./scripts/Packaging-Test.ps1
+      - name: Collect application diagnostics
+        if: failure()
+        run: |
+          Get-ChildItem "$env:LOCALAPPDATA/CheWinterPreview","$env:LOCALAPPDATA/ChatGPTWinter" -Filter '*-error.log' -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName }
+      - uses: actions/upload-artifact@v6
+        if: success() && github.event.repository.private
+        with:
+          name: winter-windows-test
+          path: |
+            dist/*.exe
+            dist/*.exe.sha256
+            dist/*.csv
+            app/*.idle.csv
+          retention-days: 7

@@ -1,0 +1,19 @@
+che Winter 0.11 • Windows 10/11 • .NET Framework 4.8
+
+ZIP dosyasını yazabileceğiniz bir klasöre çıkartın. Çalışan Winter varsa tepsiden çıkın.
+Yalnızca uygulamayı denemek için che-Winter-0.11-Test.exe dosyasını açın.
+Kurulum gerekmez. Güncelleme kapalıdır. Kayıt dizini %LOCALAPPDATA%\CheWinterPreview.
+Bu sürüm imzasızdır. Windows güvenlik uyarılarını devre dışı bırakmayın.
+
+İsteğe bağlı test
+1. Winter kapalıyken Windows-Test.cmd dosyasını çalıştırın. Betik çalıştırma izni yoksa
+   Windows güvenlik ayarlarını değiştirmeden bağımsız EXE'yi kullanabilirsiniz.
+2. Otomatik panel kontrolleri sırasında fareyi kullanmayın. Betik seçenekleri değiştirir,
+   paneli gizler ve 10 örnek kaydeder. Boşta ölçüm için ChatGPT'yi bu sırada kapalı tutun.
+3. Test bitince Winter yeniden açılır. ChatGPT masaüstünü açın, bir mod seçin ve
+   Bitti'ye basın. Komut penceresinde Enter'a basıp 5 saniye içinde ChatGPT'ye dönün.
+   60 örnek boyunca pencereyi ön planda tutun. Sonuçları test-result.txt,
+   che-Winter-0.11-Test.exe.idle.csv ve manual-session.csv içinde bulabilirsiniz.
+4. GPU sayacı kullanılamıyorsa ilgili sütun boş kalır. Ölçümler yalnız Winter sürecini
+   kapsar. Her yeni deneme önceki raporları değiştirir. Dosyalar otomatik gönderilmez.
+5. Çıkmak için bildirim alanındaki kar tanesine sağ tıklayıp Çıkış'ı seçin.

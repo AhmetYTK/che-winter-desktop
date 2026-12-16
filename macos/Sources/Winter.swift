@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import ServiceManagement
 
 final class Winter: ObservableObject {
     @Published var options: Options {
@@ -186,6 +187,38 @@ final class Winter: ObservableObject {
 }
 
 
+struct LoginControl: View {
+    @State private var status = SMAppService.mainApp.status
+    @State private var error: String?
+
+    private func update(_ enabled: Bool) {
+        let service = SMAppService.mainApp
+        do {
+            if enabled {
+                try service.register()
+            } else {
+                try service.unregister()
+            }
+            error = nil
+        } catch {
+            self.error = "Uygulamayı Uygulamalar klasörüne taşı ve giriş ayarlarını kontrol et."
+        }
+        status = service.status
+    }
+
+    var body: some View {
+        Toggle("Oturum açınca başlat", isOn: Binding(
+            get: { status == .enabled || status == .requiresApproval },
+            set: update
+        ))
+        .onAppear { status = SMAppService.mainApp.status }
+        if let error { Text(error).font(.caption) }
+        if status == .requiresApproval || error != nil {
+            Button("Giriş öğelerini aç") { SMAppService.openSystemSettingsLoginItems() }
+        }
+    }
+}
+
 struct Controls: View {
     @ObservedObject var winter: Winter
 
@@ -215,6 +248,7 @@ struct Controls: View {
             Toggle("Noel Baba ve hediyeler", isOn: $winter.options.santa)
             Toggle("Düşük güç modu", isOn: $winter.options.eco)
             Toggle("Arka planda göster", isOn: $winter.options.background)
+            LoginControl()
             Divider()
             HStack {
                 Button("Kızağı çağır") { winter.launchSleigh() }

@@ -178,6 +178,10 @@ namespace WinterOverlay
                     BindSwitch("SantaSwitch", SetSanta);
                     BindSwitch("EcoSwitch", SetEco);
                     BindSwitch("StrongSwitch", SetStrong);
+#if TEST
+                    ((Border)settingsWindow.FindName("LoginCard")).Visibility = Visibility.Visible;
+                    BindSwitch("LoginSwitch", ChangeLogin);
+#endif
                     BindSwitch(
                         "ComposerSwitch",
                         delegate(bool v)
@@ -237,6 +241,9 @@ namespace WinterOverlay
                     };
                 }
                 RefreshSettings();
+#if TEST
+                SyncLoginSwitch();
+#endif
                 if (!settingsWindow.IsVisible)
                     settingsWindow.Show();
                 settingsWindow.Activate();

@@ -62,6 +62,7 @@ namespace WinterOverlay
 
         public static void Run()
         {
+            bool background = Array.IndexOf(Environment.GetCommandLineArgs(), "/background") >= 1;
             bool first;
             using (
                 var mutex = new System.Threading.Mutex(
@@ -73,6 +74,8 @@ namespace WinterOverlay
             {
                 if (!first)
                 {
+                    if (background)
+                        return;
                     try
                     {
                         using (
@@ -233,7 +236,8 @@ namespace WinterOverlay
                 RefreshSettings();
                 try
                 {
-                    ShowPanel();
+                    if (!background)
+                        ShowPanel();
                     app.Run();
                 }
                 finally

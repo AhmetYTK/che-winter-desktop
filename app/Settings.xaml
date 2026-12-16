@@ -379,6 +379,21 @@
                             </Border>
                         </StackPanel>
                         <StackPanel x:Name="AdvancedPage" Visibility="Collapsed">
+                            <Border x:Name="LoginCard" Style="{StaticResource Card}" Visibility="Collapsed">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Windows ile başlat" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="LoginCaption" Style="{StaticResource Caption}"
+                                            Text="Oturum açınca sistem tepsisinde başlar."/>
+                                    </StackPanel>
+                                    <ToggleButton x:Name="LoginSwitch" Grid.Column="1"
+                                        AutomationProperties.Name="Windows ile başlat"/>
+                                </Grid>
+                            </Border>
                             <TextBlock Text="PERFORMANS VE KONUM" Style="{StaticResource Section}"/>
                             <Border Style="{StaticResource Card}">
                                 <StackPanel>

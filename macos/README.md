@@ -4,7 +4,9 @@ ChatGPT’nin Mac uygulamasına kar, buz ve hediyeler bırakan bir kızak ekler.
 
 ## Denemek için
 
-Xcode kurulu bir Mac’te proje kökünden `bash macos/build.sh` çalıştır. Betik testlerden sonra `dist/che-Winter-macOS.dmg` oluşturur. Disk görüntüsünü aç, che Winter’ı Uygulamalar’a sürükle ve başlat. Ayarlar menü çubuğundaki kar tanesinde.
+[Hazır DMG paketini indir](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-macOS.dmg) veya Xcode kurulu bir Mac’te proje kökünden `bash macos/build.sh` çalıştır. Betik testlerden sonra `dist/che-Winter-macOS.dmg` oluşturur. Disk görüntüsünü aç, che Winter’ı Uygulamalar’a sürükle ve başlat. Ayarlar menü çubuğundaki kar tanesinde.
+
+Her oturumda otomatik açılması için kar tanesi menüsünde **Oturum açınca başlat** seçeneğini aç. Mac onay isterse Sistem Ayarları’nda Giriş Öğeleri bölümünden izin ver.
 
 Önizleme yerel olarak imzalanır. Apple Developer ID ve noter onayı yoktur. macOS indirilen uygulamayı engelleyebilir. Güvenlik ayarlarını kapatma.
 

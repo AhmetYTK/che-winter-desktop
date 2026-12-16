@@ -63,6 +63,9 @@ jobs:
       - shell: powershell
         if: success() || failure()
         run: ./scripts/Overlay-Test.ps1 -FastSnow
+      - name: Verify opt-in login, silent launch and removal
+        shell: powershell
+        run: ./scripts/Login-Test.ps1
       - name: Check launcher and MSIX packaging
         if: always() && !cancelled()
         run: |

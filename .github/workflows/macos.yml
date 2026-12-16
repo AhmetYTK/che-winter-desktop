@@ -1,0 +1,26 @@
+name: Winter macOS
+on:
+  push:
+    paths:
+      - 'macos/**'
+      - '.github/workflows/macos.yml'
+      - 'app/Winter.ico'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test and package Universal app
+        run: bash macos/build.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: che-Winter-macOS-preview
+          path: dist/che-Winter-macOS.dmg*
+          if-no-files-found: error
+          retention-days: 14

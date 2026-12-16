@@ -1,5 +1,12 @@
 name: Winter Windows validation
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore:
+      - 'macos/**'
+      - '.github/workflows/macos.yml'
+      - 'browser/**'
+      - '**/*.md'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

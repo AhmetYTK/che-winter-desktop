@@ -68,6 +68,7 @@ namespace WinterOverlay
         }
 
         // bunu yazan tosun okuyana :8
+        //küçük sincap öpüyorum seni
         static void UpdateSnow(double cw, double ch, double now, double dt)
         {
             int desired = snowOn

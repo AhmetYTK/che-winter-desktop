@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "che Winter",
+  "version": "0.11.0",
+  "description": "ChatGPT’de kar yağışı, buz kristalleri ve hediyeler bırakan bir kızak.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "js": ["settings.js", "winter.js"],
+    "css": ["frost.css"]
+  }]
+}

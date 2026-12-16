@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>che Winter</title>
+<style>
+  body { width: 252px; margin: 0; padding: 19px; font: 14px system-ui;
+    background: #1c1c1e; color: #fafafa; color-scheme: dark; accent-color: #ed374c }
+  header, label { display: flex; justify-content: space-between; align-items: center; gap: 14px }
+  header { font-size: 20px; font-weight: 700; padding-bottom: 12px; border-bottom: 1px solid #37373a }
+  label { margin: 15px 0 }
+  input[type=checkbox] { width: 18px; height: 18px }
+  button { background: #c52238; color: white; border: 0; border-radius: 10px;
+    width: 100%; padding: 10px; font: 600 14px system-ui; cursor: pointer }
+  button:disabled { opacity: .5; cursor: default }
+  footer { color: #bdbdc3; font-size: 12px; margin-top: 14px }
+</style>
+<header>❄ che Winter <input type="checkbox" id="enabled" aria-label="Kış teması"></header>
+<label>Kar yoğunluğu<input type="range" min="0" max="100" id="density"></label>
+<label>Yağış hızı<input type="range" min="0" max="100" id="speed"></label>
+<label>Yazı kutusunda buzlanma<input type="checkbox" id="frost"></label>
+<label>Noel Baba ve hediyeler<input type="checkbox" id="sleigh"></label>
+<label>Düşük güç modu<input type="checkbox" id="eco"></label>
+<button id="fly">Kızağı çağır</button>
+<footer>che studios · chatgpt.com</footer>
+<script src="settings.js"></script>
+<script src="popup.js"></script>
+</html>

@@ -21,3 +21,4 @@ winter-metrics.csv
 *.bundle
 .ruff_cache/
 *.log
+!browser/extension/manifest.json

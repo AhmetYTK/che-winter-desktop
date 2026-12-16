@@ -1,0 +1,23 @@
+/* The decoration belongs to the composer, so attachments resize both together. */
+[data-che-winter-anchor] { position: relative; }
+che-winter-ice {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #b4deff66, inset 0 3px 9px #beeaff0c;
+}
+che-winter-ice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    repeating-conic-gradient(from 32deg at 98% 6%, #d2edff36 0deg .5deg, transparent 1deg 13deg),
+    repeating-conic-gradient(from 24deg at 3% 98%, #c9ebff42 0deg .4deg, transparent 1deg 11deg),
+    radial-gradient(circle, #e5f4ff9c .6px, transparent 1px) 0 0 / 9px 7px,
+    radial-gradient(circle, #daf2ff88 .5px, transparent 1px) 0 0 / 13px 11px;
+  mask-image: radial-gradient(ellipse 170px 64px at right top, black, transparent),
+              radial-gradient(ellipse 130px 58px at left bottom, black, transparent);
+}

@@ -5,6 +5,7 @@ on:
       - 'macos/**'
       - '.github/workflows/macos.yml'
       - 'browser/**'
+      - '.github/workflows/browser.yml'
       - '**/*.md'
   workflow_dispatch:
 permissions:

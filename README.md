@@ -18,4 +18,4 @@ Bu bir önizleme. Windows dosyası imzasız, Mac uygulaması Apple noter onayın
 
 **Gizlilik** — Efektler cihazında çalışır. che Winter mesajlarını okumaz, ekran görüntüsü almaz ve tercihlerini yerel olarak saklar. Mac’te isteğe bağlı buzlanma için Erişilebilirlik izni gerekir. Projenin OpenAI ile resmî bağlantısı yoktur.
 
-[Sürüm notları](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) · [Geliştirme rehberi](DEVELOPMENT.md) · [GPLv3](LICENSE) · [Üçüncü taraf bildirimleri](THIRD_PARTY_NOTICES.md)
+[Sürüm notları](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) · [Dosya doğrulama (SHA-256)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/SHA256SUMS.txt) · [Geliştirme rehberi](DEVELOPMENT.md) · [GPLv3](LICENSE) · [Üçüncü taraf bildirimleri](THIRD_PARTY_NOTICES.md)

@@ -1,6 +1,10 @@
 # che Winter
 
-ChatGPT’de kar yağar, yazı kutusunun köşeleri buz tutar. Arada bir de Noel Baba kızağıyla geçip hediyeler bırakır.
+[English](README.en.md) · [6 saniyelik demo](#nasıl-görünüyor) · [Gizlilik](PRIVACY.md) · [Geri bildirim](https://github.com/AhmetYTK/che-winter-desktop/issues)
+
+![che Winter — Sohbete kar yağıyor. Kış manzarası ve kızak illüstrasyonu.](brand/banner-tr.png)
+
+ChatGPT’de kar yağsın, yazı kutusunun köşeleri buz tutsun. Kızağı görürsen üzerine tıkla, hediyeler düşsün. **Ücretsiz ve açık kaynaklı.** Ek hesap veya API anahtarı gerekmez.
 
 ## İndir · v0.11.0 Preview
 
@@ -10,12 +14,18 @@ ChatGPT’de kar yağar, yazı kutusunun köşeleri buz tutar. Arada bir de Noel
 | macOS 13 ve üzeri | [Mac için indir (.dmg)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-macOS.dmg) | che Winter’ı Uygulamalar klasörüne sürükleyip aç. |
 | Chrome ve Edge | [Eklentiyi indir (.zip)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Chrome-Edge.zip) | ZIP’i çıkar ve [eklenti kurulumunu](browser/README.md) takip et. |
 
-Masaüstü sürümleri ChatGPT uygulamasıyla, eklenti ise [chatgpt.com](https://chatgpt.com) ile çalışır.
+Masaüstü sürümleri ChatGPT uygulamasıyla, eklenti ise bilgisayarda [chatgpt.com](https://chatgpt.com) ile çalışır. Windows dosyası imzasız, Mac uygulaması Apple noter onayından geçmedi. Güvenlik ayarlarını kapatma.
 
-**Otomatik başlatmak için** Windows’ta saatin yanındaki simgeye çift tıkla ve **Gelişmiş → Windows ile başlat** seçeneğini aç. Mac’te kar tanesi menüsünden **Oturum açınca başlat** seçeneğini aç. Eklenti sayfayla birlikte çalışır.
+## Nasıl görünüyor?
 
-Bu bir önizleme. Windows dosyası imzasız, Mac uygulaması Apple noter onayından geçmedi. Sistem açılmasını engellerse güvenlik ayarlarını kapatma.
+![Tarayıcı eklentisi örnek ekranda. Ek gelince çerçeve büyüyor, kızak geçerken hediyeler düşüyor.](brand/product.gif)
 
-**Gizlilik** — Efektler cihazında çalışır. che Winter mesajlarını okumaz, ekran görüntüsü almaz ve tercihlerini yerel olarak saklar. Mac’te isteğe bağlı buzlanma için Erişilebilirlik izni gerekir. Projenin OpenAI ile resmî bağlantısı yoktur.
+*Temsili sohbet ekranında Chrome ve Edge eklentisi. Masaüstü sürümlerinde çizimler farklı olabilir.*
 
-[Sürüm notları](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) · [Dosya doğrulama (SHA-256)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/SHA256SUMS.txt) · [Geliştirme rehberi](DEVELOPMENT.md) · [GPLv3](LICENSE) · [Üçüncü taraf bildirimleri](THIRD_PARTY_NOTICES.md)
+**Her seferinde açmak istemiyorsan** Windows’ta saatin yanındaki simgeye çift tıklayıp **Gelişmiş → Windows ile başlat** seçeneğini aç. Mac’te kar tanesi menüsünden **Oturum açınca başlat** seçeneğini aç. Eklenti sayfayla birlikte çalışır.
+
+**Mesajlarına ne oluyor?** che Winter mesajlarını okumaz, ekran görüntüsü almaz. Ayarların cihazında kalır. Mac’te isteğe bağlı buzlanma için Erişilebilirlik izni gerekir. [İzinler ve gizlilik](PRIVACY.md).
+
+che studios tarafından geliştirilen bağımsız bir projedir. OpenAI ile resmî bağlantısı yoktur.
+
+[Sürüm notları](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) · [Dosya doğrulama (SHA-256)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/SHA256SUMS.txt) · [Basın kiti](brand/README.md) · [Geliştirme rehberi](DEVELOPMENT.md) · [GPLv3](LICENSE) · [Üçüncü taraf bildirimleri](THIRD_PARTY_NOTICES.md)

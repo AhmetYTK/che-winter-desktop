@@ -1,0 +1,29 @@
+# che Winter
+
+[Türkçe](README.md) · [Privacy](PRIVACY.md#english) · [Feedback](https://github.com/AhmetYTK/che-winter-desktop/issues)
+
+![che Winter — Let it snow. In ChatGPT. Illustration of a sleigh flying across a winter sky.](brand/banner-en.png)
+
+Snow falls across your ChatGPT window. Frost gathers at the corners of the message box. Click the sleigh as it flies past to drop presents. **Free and open source.** No extra account or API key required.
+
+## Download · v0.11.0 Preview
+
+| Platform | Download | Get started |
+| --- | --- | --- |
+| Windows 10 / 11 | [Windows EXE](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Windows.exe) | Save the file in a permanent folder and open it. Requires .NET Framework 4.8. |
+| macOS 13+ | [Mac DMG](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-macOS.dmg) | Drag che Winter into Applications. Open it and look for the snowflake in the menu bar. |
+| Chrome / Edge | [Extension ZIP](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Chrome-Edge.zip) | Unzip, open Manage Extensions, enable developer mode and choose Load unpacked. Select the folder containing manifest.json and reload chatgpt.com. |
+
+The desktop editions work with the ChatGPT app. The extension runs on chatgpt.com in desktop browsers. **Controls are in Turkish.** The Windows build is unsigned and the Mac app has not been notarized. Keep system security protections enabled.
+
+![The browser extension on a sample page. The frost follows a growing message box as the sleigh drops gifts.](brand/product.gif)
+
+*Browser demo on a simulated chat page. Desktop artwork varies.*
+
+To launch at login, choose **Gelişmiş → Windows ile başlat** on Windows or **Oturum açınca başlat** on Mac. The extension starts when you visit the site.
+
+Effects run locally. che Winter does not read message text or take screenshots. [Learn about permissions](PRIVACY.md#english).
+
+An independent project by che studios. Not affiliated with OpenAI.
+
+[Release notes](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) · [Checksums](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/SHA256SUMS.txt) · [Press kit](brand/README.md) · [GPLv3](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

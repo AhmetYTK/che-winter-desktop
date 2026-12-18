@@ -16,7 +16,7 @@ Snow falls across your ChatGPT window. Frost gathers at the corners of the messa
 
 **Windows Preview 2** updates manually. Quit from the tray and replace the EXE in place. Enable **Gelişmiş → Güçlü PC modu** for gifts and the optional candy cane cursor.
 
-The desktop editions work with the ChatGPT app. The extension runs on chatgpt.com in desktop browsers. **Controls are in Turkish.** The Windows build is unsigned and the Mac app has not been notarized. Keep system security protections enabled.
+The desktop editions work with the ChatGPT app. The extension runs on chatgpt.com in desktop browsers. **Controls are in Turkish.** Windows Preview 2 has a detached Sigstore signature. Windows may still show an unknown publisher. The Mac app has not been notarized. Keep system security protections enabled.
 
 ![The browser extension on a sample page. The frost follows a growing message box as the sleigh drops gifts.](brand/product.gif)
 
@@ -28,4 +28,4 @@ Effects run locally. che Winter does not read message text or take screenshots. 
 
 An independent project by che studios. Not affiliated with OpenAI.
 
-[Windows release notes](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview.2) · [Windows SHA-256](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.2/SHA256SUMS.txt) · [Press kit](brand/README.md) · [GPLv3](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Windows release notes](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview.2) · [Windows SHA-256](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.2/SHA256SUMS.txt) · [Press kit](brand/README.md) · [Code signing policy](CODE_SIGNING.md) · [GPLv3](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

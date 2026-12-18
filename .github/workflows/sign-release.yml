@@ -1,0 +1,46 @@
+name: Sign Windows release with Sigstore
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 from the tested Windows build
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main' && github.repository == 'AhmetYTK/che-winter-desktop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TAG: ${{ inputs.tag }}
+      DIGEST: ${{ inputs.sha256 }}
+      FILE: che-Winter-Windows.exe
+    steps:
+      - name: Check the published EXE against the tested build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-preview(\.[0-9]+)?)?$ ]]
+          [[ "$DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$FILE"
+          echo "$DIGEST  $FILE" | sha256sum --check -
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Sign and verify the exact release bytes
+        run: |
+          cosign sign-blob --yes --bundle "$FILE.sigstore.json" "$FILE"
+          cosign verify-blob --bundle "$FILE.sigstore.json" \
+            --certificate-identity "https://github.com/$GITHUB_WORKFLOW_REF" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$FILE"
+      - name: Attach signature without replacing existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$FILE.sigstore.json"

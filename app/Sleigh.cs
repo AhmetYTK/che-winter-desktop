@@ -44,7 +44,7 @@ namespace WinterOverlay
                 Background = Brushes.Transparent,
                 ShowInTaskbar = false,
                 ShowActivated = false,
-                Topmost = true,
+                Topmost = false,
                 Content = santaArt,
                 Focusable = false,
             };
@@ -68,7 +68,6 @@ namespace WinterOverlay
                 DropGift();
                 args.Handled = true;
             };
-            santaArt.Cursor = System.Windows.Input.Cursors.Hand;
         }
 
         static IntPtr SantaHook(IntPtr hwnd, int msg, IntPtr wp, IntPtr lp, ref bool handled)
@@ -81,6 +80,11 @@ namespace WinterOverlay
             return IntPtr.Zero;
         }
 
+        static void ScheduleSanta()
+        {
+            nextSanta = activeTime + TimeSpan.FromMinutes(3 + 2 * random.NextDouble()).TotalSeconds;
+        }
+
         static void EndSanta()
         {
             santaActive = false;
@@ -88,7 +92,7 @@ namespace WinterOverlay
                 santaTimer.Stop();
             if (santaWindow != null && santaWindow.IsVisible)
                 santaWindow.Hide();
-            nextSanta = activeTime + 75 + random.NextDouble() * 90;
+            ScheduleSanta();
         }
 
         internal const int RouteCount = 6;
@@ -147,6 +151,7 @@ namespace WinterOverlay
                     firstCycle = false;
                 duration = 5.5 + random.NextDouble() * 1.3;
                 lastGift = -100;
+                nextDrop = 0;
                 santaStart = clock.Elapsed.TotalSeconds;
                 santaLastDraw = -100;
                 santaLastOffset = -100;
@@ -166,7 +171,7 @@ namespace WinterOverlay
                 || !showSanta
                 || !overlay.IsVisible
                 || !CanDraw(targetHandle)
-                || GetForegroundWindow() != targetHandle
+                || (!strongMode && GetForegroundWindow() != targetHandle)
             )
             {
                 EndSanta();
@@ -202,6 +207,13 @@ namespace WinterOverlay
                     santaWindow.Hide();
                 return;
             }
+            DropAlongRoute(t, cw);
+            if (sceneCovered)
+            {
+                if (santaWindow.IsVisible)
+                    santaWindow.Hide();
+                return;
+            }
             double offset = left - santaX;
             // Move at up to 60 Hz, but redraw vector art only at 30 Hz (20 in eco).
             if (
@@ -224,12 +236,28 @@ namespace WinterOverlay
                 py = lastY + (int)Math.Round(santaY * h / ch);
             int pw = Math.Max(1, (int)Math.Round((right - left) * w / cw)),
                 ph = Math.Max(1, (int)Math.Round(santaH * h / ch));
-            if (px != santaLastPx || py != santaLastPy || pw != santaLastPw || ph != santaLastPh)
+            // Keep the clickable sleigh directly above the overlay, under any covering app.
+            IntPtr above = GetWindow(overlayHandle, 3);
+            if (
+                above != santaHandle
+                || px != santaLastPx
+                || py != santaLastPy
+                || pw != santaLastPw
+                || ph != santaLastPh
+            )
             {
-                uint flags = SWP_NOACTIVATE | SWP_SHOWWINDOW;
+                uint flags = SWP_NOACTIVATE | SWP_SHOWWINDOW | 0x0200;
+                if (above == santaHandle)
+                    flags |= 0x0004;
+                else if (above != IntPtr.Zero && (GetWindowLong(above, GWL_EXSTYLE) & 8) != 0)
+                    above = IntPtr.Zero;
                 if (pw == santaLastPw && ph == santaLastPh)
                     flags |= 0x0001; // SWP_NOSIZE
-                SetWindowPos(santaHandle, HWND_TOPMOST, px, py, pw, ph, flags);
+                if (!SetWindowPos(santaHandle, above, px, py, pw, ph, flags))
+                {
+                    santaWindow.Hide();
+                    return;
+                }
                 santaLastPx = px;
                 santaLastPy = py;
                 santaLastPw = pw;

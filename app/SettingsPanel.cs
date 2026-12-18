@@ -71,7 +71,19 @@ namespace WinterOverlay
             }
         }
 
-        static void ShowPanel()
+        static bool quietLaunch;
+
+        static void ShowReleaseNotes(bool show)
+        {
+            var body = (Grid)settingsWindow.FindName("SettingsBody");
+            var footer = (Grid)settingsWindow.FindName("SettingsFooter");
+            var notes = (Grid)settingsWindow.FindName("ReleaseNotes");
+            settingsWindow.Height = show ? 488 : 705;
+            body.Visibility = footer.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+            notes.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        static void ShowPanel(bool background = false)
         {
             try
             {
@@ -90,7 +102,7 @@ namespace WinterOverlay
                     composerStatus = FindLabel("ComposerStatus");
 #if TEST
                     tray.Text = "che Winter 0.11 · Test";
-                    FindLabel("VersionLabel").Text = "CHE WINTER  ·  0.11  ·  ÖNİZLEME";
+                    FindLabel("VersionLabel").Text = "CHE WINTER  ·  0.11  ·  ÖNİZLEME 2";
 #endif
                     if (winterIcon != null)
                         settingsWindow.Icon = Imaging.CreateBitmapSourceFromHIcon(
@@ -133,6 +145,15 @@ namespace WinterOverlay
                     ButtonAt("CloseButton").Click += delegate
                     {
                         HidePanel();
+                    };
+                    ButtonAt("NotesDone").Click += delegate
+                    {
+                        seenRelease = releaseId;
+                        ShowReleaseNotes(false);
+                        if (quietLaunch)
+                            HidePanel();
+                        else
+                            SaveSettings();
                     };
                     ButtonAt("DoneButton").Click += delegate
                     {
@@ -178,6 +199,31 @@ namespace WinterOverlay
                     BindSwitch("SantaSwitch", SetSanta);
                     BindSwitch("EcoSwitch", SetEco);
                     BindSwitch("StrongSwitch", SetStrong);
+                    BindSwitch("GiftSwitch", SetGiftMode);
+                    BindSwitch(
+                        "CandySwitch",
+                        delegate(bool value)
+                        {
+                            candyCursor = value && strongMode;
+                            Changed();
+                        }
+                    );
+                    BindSwitch(
+                        "FourRows",
+                        delegate(bool selected)
+                        {
+                            if (selected)
+                                SetFillWindow(false);
+                        }
+                    );
+                    BindSwitch(
+                        "FillWindow",
+                        delegate(bool selected)
+                        {
+                            if (selected)
+                                SetFillWindow(true);
+                        }
+                    );
 #if TEST
                     ((Border)settingsWindow.FindName("LoginCard")).Visibility = Visibility.Visible;
                     BindSwitch("LoginSwitch", ChangeLogin);
@@ -244,9 +290,15 @@ namespace WinterOverlay
 #if TEST
                 SyncLoginSwitch();
 #endif
+                quietLaunch = background;
+                ShowReleaseNotes(NotesPending);
                 if (!settingsWindow.IsVisible)
+                {
+                    settingsWindow.ShowActivated = !background && !NotesPending;
                     settingsWindow.Show();
-                settingsWindow.Activate();
+                }
+                if (!background && !NotesPending)
+                    settingsWindow.Activate();
             }
             catch (Exception ex)
             {

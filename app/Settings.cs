@@ -11,6 +11,17 @@ namespace WinterOverlay
 {
     public static partial class Program
     {
+        static readonly string releaseId = System
+            .Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(
+                typeof(Program).Assembly
+            )
+            .InformationalVersion;
+        static string seenRelease = releaseId;
+        static bool NotesPending
+        {
+            get { return seenRelease != releaseId; }
+        }
+
         static bool lowPower,
             strongMode,
             snowOn = true,
@@ -59,11 +70,10 @@ namespace WinterOverlay
             {
                 santaRequested = false;
                 EndSanta();
-                gifts.Clear();
-                giftArt.InvalidateVisual();
+                ClearGifts();
             }
             else
-                nextSanta = activeTime + 30 + random.NextDouble() * 60;
+                ScheduleSanta();
             Changed();
         }
 
@@ -105,6 +115,16 @@ namespace WinterOverlay
 
         static void RefreshSettings()
         {
+            if (!strongMode)
+                candyCursor = false;
+            ApplyCandyCursor();
+            if (giftMode && !CanCollect)
+            {
+                giftMode = false;
+                ClearGifts();
+            }
+            if (!enabled)
+                ClearGifts();
             density =
                 intensity < 40 ? 0
                 : intensity < 75 ? 1
@@ -122,6 +142,9 @@ namespace WinterOverlay
                 fastItem.Enabled = strongMode;
                 fastItem.Checked = strongMode && fastSnow;
                 santaToggle.Checked = showSanta;
+                giftItem.Enabled = CanCollect;
+                giftItem.Checked = giftMode;
+                clearGiftsItem.Enabled = giftMode;
             }
             if (timer != null)
                 SetTickInterval(enabled ? (lowPower ? 50 : 33) : 500);
@@ -153,6 +176,21 @@ namespace WinterOverlay
                 FindSwitch("SantaSwitch").IsChecked = showSanta;
                 FindSwitch("EcoSwitch").IsChecked = lowPower;
                 FindSwitch("StrongSwitch").IsChecked = strongMode;
+                FindSwitch("CandySwitch").IsEnabled = strongMode;
+                FindSwitch("CandySwitch").IsChecked = candyCursor;
+                FindSwitch("GiftSwitch").IsEnabled = CanCollect;
+                FindSwitch("GiftSwitch").IsChecked = giftMode;
+                FindLabel("GiftCaption").Text =
+                    !strongMode ? "Güçlü PC modunu açarak kullanabilirsin."
+                    : !showSanta ? "Önce Noel Baba ve geyikleri aç."
+                    : !giftMode ? "Kızak geçerken hediyeler bırakır."
+                    : fillWindow ? "Hediyeleri dağıtmak için fareyi üzerlerinde gezdir."
+                    : "Hediyeler altta en fazla dört sıra birikir.";
+                ((Border)settingsWindow.FindName("GiftOptions")).Visibility = giftMode
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+                FindSwitch("FourRows").IsChecked = !fillWindow;
+                FindSwitch("FillWindow").IsChecked = fillWindow;
                 FindSwitch("ComposerSwitch").IsChecked = composerOn;
                 FindSwitch("UpdateSwitch").IsChecked = autoUpdate;
                 SliderAt("DensitySlider").Value = intensity;
@@ -164,13 +202,13 @@ namespace WinterOverlay
                 FindLabel("ThemeStatus").Text = enabled
                     ? (
                         strongMode
-                            ? "Açık · Kar ve buz arka planda da görünür"
+                            ? "Açık · Efektler arka planda da devam eder"
                             : "Açık · Yalnızca ChatGPT masaüstünde"
                     )
                     : "Kapalı · Tüm efektler durduruldu";
                 FindLabel("FpsLabel").Text =
                     lowPower ? "20 FPS kar · 30 FPS kızak"
-                    : strongMode ? (fastSnow ? "60" : "30") + " FPS kar · 15 FPS arka plan"
+                    : strongMode ? (fastSnow ? "60" : "30") + " FPS · Ön ve arka plan"
                     : "30 FPS kar · 60 FPS kızak";
             }
             finally
@@ -213,12 +251,18 @@ namespace WinterOverlay
                     if (i > 0)
                         data[line.Substring(0, i)] = line.Substring(i + 1);
                 }
+                // Older installations saved "enabled" before release acknowledgments existed.
+                if (data.ContainsKey("enabled"))
+                    data.TryGetValue("seenRelease", out seenRelease);
                 enabled = ReadFlag(data, "enabled", true);
                 snowOn = ReadFlag(data, "snow", true);
                 showFrost = ReadFlag(data, "frost", true);
                 showSanta = ReadFlag(data, "santa", true);
                 lowPower = ReadFlag(data, "eco", false);
                 strongMode = ReadFlag(data, "strong", false);
+                giftMode = ReadFlag(data, "giftMode", false) && strongMode && showSanta;
+                fillWindow = ReadFlag(data, "fillWindow", false);
+                candyCursor = strongMode && ReadFlag(data, "candyArrow", false);
                 fastSnow = ReadFlag(data, "fastSnow", false);
                 composerOn = ReadFlag(data, "composerFrost", true);
                 autoUpdate = ReadFlag(data, "autoUpdate", true);
@@ -246,12 +290,16 @@ namespace WinterOverlay
                     new string[]
                     {
                         "enabled=" + Flag(enabled),
+                        "seenRelease=" + seenRelease,
                         "snow=" + Flag(snowOn),
                         "pile=0",
                         "frost=" + Flag(showFrost),
                         "santa=" + Flag(showSanta),
                         "eco=" + Flag(lowPower),
                         "strong=" + Flag(strongMode),
+                        "giftMode=" + Flag(giftMode),
+                        "fillWindow=" + Flag(fillWindow),
+                        "candyArrow=" + Flag(candyCursor),
                         "fastSnow=" + Flag(fastSnow),
                         "composerFrost=" + Flag(composerOn),
                         "autoUpdate=" + Flag(autoUpdate),

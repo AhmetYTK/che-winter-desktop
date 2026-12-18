@@ -13,6 +13,9 @@ namespace WinterOverlay
         static extern IntPtr GetForegroundWindow();
 
         [DllImport("user32.dll")]
+        static extern bool GetCursorPos(out POINT point);
+
+        [DllImport("user32.dll")]
         static extern bool SetProcessDPIAware();
 
         [DllImport("user32.dll")]
@@ -86,7 +89,12 @@ namespace WinterOverlay
             WS_EX_NOACTIVATE = 0x08000000;
         const uint SWP_NOACTIVATE = 0x10,
             SWP_SHOWWINDOW = 0x40;
-        static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
+
+        [DllImport("user32.dll")]
+        static extern IntPtr WindowFromPoint(POINT point);
+
+        [DllImport("user32.dll")]
+        static extern IntPtr GetAncestor(IntPtr hwnd, uint flags);
 
         [DllImport("user32.dll")]
         static extern IntPtr GetWindow(IntPtr hwnd, uint command);

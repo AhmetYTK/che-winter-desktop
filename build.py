@@ -36,7 +36,7 @@ def compile_overlay(out, mode):
         extra = ["-main:ComposerTest"]
     sources = sorted(Path("app").glob("*.cs"))
     if extra:
-        sources.append(Path("scripts/ComposerTest.cs"))
+        sources.extend([Path("scripts/ComposerTest.cs"), Path("scripts/GiftTest.cs")])
     run(
         *command,
         "-nologo",

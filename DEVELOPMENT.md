@@ -17,6 +17,8 @@ python build.py test
 - `app/Settings.xaml` kontrol panelinin görünümünü tanımlar. Derleme bu dosyayı uygulamaya gömer.
 - `app/ComposerTracker.cs` yazı alanının sınırlarını izler. `ComposerFrost.cs` ve `IceRim.cs` buz efektini çizer.
 - `app/Snow.cs`, `Sleigh.cs`, `SleighArt.cs` ve `Gifts.cs` sahnedeki efektleri içerir.
+- `GiftPile.cs` dört sıralı yığını yönetir. `GiftField.cs` ve `GiftGravity.cs` pencereyi dolduran paketleri, fareyle dağıtmayı ve düşüşü yönetir. İki seçenek de Güçlü PC modunda Noel Baba açıkken kullanılabilir.
+- `GiftWrapping.cs` sekiz hediye çizimini önbelleğe alır. `CandyCursor.cs` şekeri çizer. `ArrowCursor.cs` ChatGPT üzerine gelindiğinde Windows okunu geçici olarak değiştirir ve çıkışta eski kopyayı geri yükler. Bu ayar varsayılan olarak kapalıdır.
 - `app/*.go` başlatıcı ve güncelleyiciyi, `setup/main.go` kurucuyu içerir.
 
 ## Dağıtım kanalları

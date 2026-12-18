@@ -13,7 +13,8 @@ namespace WinterOverlay
     {
         static DispatcherTimer timer,
             santaTimer;
-        static IntPtr knownChat;
+        static IntPtr knownChat,
+            giftTarget;
         static DateTime lastSearch = DateTime.MinValue;
 
         static bool CanDraw(IntPtr hwnd)
@@ -37,6 +38,7 @@ namespace WinterOverlay
             lastY,
             lastW,
             lastH;
+        static bool sceneCovered;
         static double lastTick;
         static DateTime lastMatchCheck = DateTime.MinValue;
 
@@ -49,6 +51,9 @@ namespace WinterOverlay
         static void Hide()
         {
             ClearComposer();
+            sceneCovered = false;
+            lastPointer = null;
+            PositionCandy(null);
             if (santaActive)
                 EndSanta();
             if (gifts.Count > 0)
@@ -125,7 +130,7 @@ namespace WinterOverlay
                 elapsed = Math.Min(0.30, Math.Max(0, now - lastTick)),
                 dt = Math.Min(0.10, elapsed);
             lastTick = now;
-            if (!enabled || (!snowOn && !showSanta && !showFrost && !composerOn))
+            if (!enabled || (!snowOn && !showSanta && !showFrost && !composerOn && !candyCursor))
             {
                 if (overlay.IsVisible)
                     Hide();
@@ -142,8 +147,7 @@ namespace WinterOverlay
             bool foreground = targetMatched && CanDraw(fg);
             if (foreground)
                 knownChat = fg;
-            bool allowBackground = strongMode && (snowOn || composerOn || showFrost);
-            if (!foreground && allowBackground && (DateTime.UtcNow - lastSearch).TotalSeconds >= 1)
+            if (!foreground && strongMode && (DateTime.UtcNow - lastSearch).TotalSeconds >= 1)
             {
                 lastSearch = DateTime.UtcNow;
                 if (!CanDraw(knownChat) || !Matches(knownChat))
@@ -163,7 +167,7 @@ namespace WinterOverlay
                     );
                 }
             }
-            if (!foreground && (!allowBackground || !CanDraw(knownChat)))
+            if (!foreground && (!strongMode || !CanDraw(knownChat)))
             {
                 if (inBackground || overlay.IsVisible)
                     Hide();
@@ -172,21 +176,14 @@ namespace WinterOverlay
                 return;
             }
             bool back = !foreground;
-            if (back != inBackground)
-            {
-                inBackground = back;
-                frost.Visibility = showFrost ? Visibility.Visible : Visibility.Collapsed;
-                if (back)
-                {
-                    if (santaActive)
-                        EndSanta();
-                    gifts.Clear();
-                    giftArt.InvalidateVisual();
-                }
-            }
-            SetTickInterval(
-                snowOn || gifts.Count > 0 ? SnowInterval(lowPower, strongMode, back, fastSnow) : 200
-            );
+            inBackground = back;
+            bool animating =
+                snowOn
+                || gifts.Count > 0
+                || (santaActive && giftMode)
+                || candyCursor
+                || (Filling && giftField.Count > 0);
+            SetTickInterval(animating ? SnowInterval(lowPower, strongMode, fastSnow) : 200);
             RECT r;
             POINT origin = new POINT();
             int w,
@@ -204,6 +201,7 @@ namespace WinterOverlay
                 Hide();
                 return;
             }
+            sceneCovered = false;
             if (
                 back
                 && fg != IntPtr.Zero
@@ -221,11 +219,7 @@ namespace WinterOverlay
                     && top.X + cover.R >= origin.X + w
                     && top.Y + cover.B >= origin.Y + h
                 )
-                {
-                    Hide();
-                    SetTickInterval(200);
-                    return;
-                }
+                    sceneCovered = true;
             }
             if (!overlay.IsVisible)
                 overlay.Show();
@@ -250,6 +244,11 @@ namespace WinterOverlay
                     Hide();
                     return;
                 }
+                if (giftMode && giftTarget != chosen)
+                {
+                    ClearGifts();
+                    giftTarget = chosen;
+                }
                 targetHandle = chosen;
                 lastX = origin.X;
                 lastY = origin.Y;
@@ -273,13 +272,12 @@ namespace WinterOverlay
             )
                 UpdateComposer(chosen, new Rect(origin.X, origin.Y, w, h), cw, ch);
             UpdateSnow(cw, ch, now, dt);
-            if (!back)
-                activeTime += elapsed;
-            if (!back)
-            {
-                UpdateSanta(cw, ch);
-                UpdateGifts(cw, ch, dt);
-            }
+            activeTime += elapsed;
+            UpdateSanta(cw, ch);
+            bool sweep = Filling && (giftField.Count > 0 || gifts.Count > 0);
+            Point? pointer = candyCursor || sweep ? ReadPointer(cw, ch) : null;
+            PositionCandy(candyCursor ? pointer : null);
+            UpdateGifts(cw, ch, dt, sweep ? pointer : null);
         }
     }
 }

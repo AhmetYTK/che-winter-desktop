@@ -31,6 +31,19 @@ function Stop-Preview($process) {
     if (!$process.WaitForExit(5000)) { throw 'Exit timed out' }
 }
 try {
+    $settings = Join-Path $env:LOCALAPPDATA 'CheWinterPreview/settings.ini'
+    New-Item -ItemType Directory -Force (Split-Path $settings) | Out-Null
+    Set-Content $settings -Value 'enabled=1','seenRelease=0.11.0-preview' -Encoding ASCII
+    $proc = Start-Process $exe -ArgumentList '/background' -PassThru
+    $panel = Find-Control $element::RootElement $element::ProcessIdProperty $proc.Id $scope::Children
+    $done = Find-Control $panel $element::AutomationIdProperty 'NotesDone' $scope::Descendants
+    if ($done.Current.IsOffscreen) { throw 'Missing release notes' }
+    $done.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Start-Sleep -Milliseconds 600
+    if (!(Select-String -Quiet -Path $settings -Pattern '^seenRelease=0[.]11[.]0-preview[.]2$')) {
+        throw 'Release acknowledgment was not saved'
+    }
+    Stop-Preview $proc
     $proc = Start-Process $exe -PassThru
     Switch-Login $proc
     $command = Get-ItemPropertyValue $path $name

@@ -46,10 +46,8 @@ namespace WinterOverlay
         static SnowLayer snowLayer;
         static bool fastSnow;
 
-        internal static int SnowInterval(bool eco, bool strong, bool background, bool fast)
+        internal static int SnowInterval(bool eco, bool strong, bool fast)
         {
-            if (background)
-                return 67;
             if (eco)
                 return 50;
             return strong && fast ? 16 : 33;
@@ -100,7 +98,8 @@ namespace WinterOverlay
                 f.X += (f.Drift + Math.Sin(now * 0.65 + f.Phase) * 7) * dt;
                 if (f.Y > ch + 8 || f.X < -15 || f.X > cw + 15)
                     ResetFlake(f, cw, ch, false);
-                f.Offset = new Vector(f.X, f.Y);
+                if (!sceneCovered)
+                    f.Offset = new Vector(f.X, f.Y);
             }
         }
 

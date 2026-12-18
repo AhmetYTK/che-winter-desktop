@@ -9,7 +9,9 @@ namespace WinterOverlay
 {
     public static partial class Program
     {
-        static Forms.ToolStripMenuItem santaToggle;
+        static Forms.ToolStripMenuItem santaToggle,
+            giftItem,
+            clearGiftsItem;
         static Forms.ToolStripMenuItem strongItem;
         static Forms.ToolStripMenuItem snowToggle,
             economy;
@@ -89,7 +91,7 @@ namespace WinterOverlay
                 SetStrong(!strongMode);
             };
             menu.Items.Add(strongItem);
-            fastItem = new Forms.ToolStripMenuItem("Ön planda 60 FPS kar");
+            fastItem = new Forms.ToolStripMenuItem("60 FPS kar ve hediyeler");
             fastItem.Click += delegate
             {
                 fastSnow = !fastSnow;
@@ -103,6 +105,18 @@ namespace WinterOverlay
                 SetSanta(!showSanta);
             };
             menu.Items.Add(santaToggle);
+            giftItem = new Forms.ToolStripMenuItem("Hediye modu");
+            giftItem.Click += delegate
+            {
+                SetGiftMode(!giftMode);
+            };
+            menu.Items.Add(giftItem);
+            clearGiftsItem = new Forms.ToolStripMenuItem("Hediyeleri temizle");
+            clearGiftsItem.Click += delegate
+            {
+                ClearGifts();
+            };
+            menu.Items.Add(clearGiftsItem);
             var testSanta = new Forms.ToolStripMenuItem("Noel Baba'yı şimdi göster");
             testSanta.Click += delegate
             {

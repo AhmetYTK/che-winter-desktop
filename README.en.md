@@ -6,13 +6,15 @@
 
 Snow falls across your ChatGPT window. Frost gathers at the corners of the message box. Click the sleigh as it flies past to drop presents. **Free and open source.** No extra account or API key required.
 
-## Download · v0.11.0 Preview
+## Download · Preview
 
 | Platform | Download | Get started |
 | --- | --- | --- |
-| Windows 10 / 11 | [Windows EXE](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Windows.exe) | Save the file in a permanent folder and open it. Requires .NET Framework 4.8. |
+| Windows 10 / 11 | [Windows EXE](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.2/che-Winter-Windows.exe) | Save the file in a permanent folder and open it. Requires .NET Framework 4.8. |
 | macOS 13+ | [Mac DMG](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-macOS.dmg) | Drag che Winter into Applications. Open it and look for the snowflake in the menu bar. |
 | Chrome / Edge | [Extension ZIP](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Chrome-Edge.zip) | Unzip, open Manage Extensions, enable developer mode and choose Load unpacked. Select the folder containing manifest.json and reload chatgpt.com. |
+
+**Windows Preview 2** updates manually. Quit from the tray and replace the EXE in place. Enable **Gelişmiş → Güçlü PC modu** for gifts and the optional candy cane cursor.
 
 The desktop editions work with the ChatGPT app. The extension runs on chatgpt.com in desktop browsers. **Controls are in Turkish.** The Windows build is unsigned and the Mac app has not been notarized. Keep system security protections enabled.
 
@@ -26,4 +28,4 @@ Effects run locally. che Winter does not read message text or take screenshots. 
 
 An independent project by che studios. Not affiliated with OpenAI.
 
-[Release notes](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) · [Checksums](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/SHA256SUMS.txt) · [Press kit](brand/README.md) · [GPLv3](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Windows release notes](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview.2) · [Windows SHA-256](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.2/SHA256SUMS.txt) · [Press kit](brand/README.md) · [GPLv3](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

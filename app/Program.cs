@@ -14,6 +14,7 @@ using Path = System.IO.Path;
 [assembly: System.Reflection.AssemblyProduct("ChatGPT Winter")]
 [assembly: System.Reflection.AssemblyCompany("che studios")]
 [assembly: System.Reflection.AssemblyDescription("Independent winter desktop overlay")]
+[assembly: System.Reflection.AssemblyInformationalVersion("0.11.0-preview.2")]
 [assembly: System.Reflection.AssemblyVersion("0.11.0.0")]
 [assembly: System.Reflection.AssemblyFileVersion("0.11.0.0")]
 
@@ -193,10 +194,16 @@ namespace WinterOverlay
                     snowLayer.Width = canvas.ActualWidth;
                     snowLayer.Height = canvas.ActualHeight;
                 };
-                giftArt = new GiftArt { IsHitTestVisible = false };
+                pileArt = new GiftArt(true);
+                canvas.Children.Add(pileArt);
+                Panel.SetZIndex(pileArt, 2);
+                giftField = new GiftField();
+                canvas.Children.Add(giftField);
+                Panel.SetZIndex(giftField, 2);
+                giftArt = new GiftArt(false);
                 canvas.Children.Add(giftArt);
                 Panel.SetZIndex(giftArt, 3);
-                nextSanta = 45 + random.NextDouble() * 60;
+                ScheduleSanta();
                 SetupSanta();
                 LoadSettings();
                 SetupTray();
@@ -236,8 +243,8 @@ namespace WinterOverlay
                 RefreshSettings();
                 try
                 {
-                    if (!background)
-                        ShowPanel();
+                    if (!background || NotesPending)
+                        ShowPanel(background);
                     app.Run();
                 }
                 finally
@@ -249,6 +256,11 @@ namespace WinterOverlay
                         composer.Dispose();
                     if (updateExitEvent != null)
                         updateExitEvent.Dispose();
+                    ArrowCursor.Restore();
+                    if (candyHandle != null)
+                        candyHandle.Dispose();
+                    if (candyArrow != null)
+                        candyArrow.Dispose();
                     timer.Stop();
                     if (santaTimer != null)
                         santaTimer.Stop();

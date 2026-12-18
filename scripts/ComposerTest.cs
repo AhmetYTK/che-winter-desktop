@@ -33,10 +33,10 @@ public static class ComposerTest
             }
         }
         if (
-            Winter.SnowInterval(false, true, false, false) != 33
-            || Winter.SnowInterval(false, true, false, true) != 16
-            || Winter.SnowInterval(false, true, true, true) != 67
-            || Winter.SnowInterval(true, false, false, false) != 50
+            Winter.SnowInterval(false, true, false) != 33
+            || Winter.SnowInterval(false, true, true) != 16
+            || Winter.SnowInterval(false, false, true) != 33
+            || Winter.SnowInterval(true, false, false) != 50
         )
             throw new Exception("Unexpected interval");
         Console.WriteLine("Flight paths and frame intervals passed");
@@ -49,6 +49,10 @@ public static class ComposerTest
         Console.WriteLine("Composer test: " + scenario);
         if (scenario == "background")
             return Winter.CheckBackground();
+        if (scenario == "gift-preview")
+            return Winter.RenderGiftPreview();
+        if (scenario == "standard")
+            Winter.CheckGifts();
         CheckEffects();
         var app = new Application();
         var client = new Grid();
@@ -348,7 +352,28 @@ namespace WinterOverlay
                 }
                 if (phase == 3 && inBackground && composerIce.IsVisible && flakes.Count > 0)
                 {
-                    Console.WriteLine("Composer restored with background snow");
+                    if (timer.Interval.TotalMilliseconds != 33)
+                        throw new Exception("Unexpected 30 FPS background interval");
+                    fastSnow = true;
+                    SetGiftMode(true);
+                    SetFillWindow(true);
+                    santaRequested = true;
+                    phase = 6;
+                    return;
+                }
+                if (phase == 6 && inBackground && santaActive && giftField.Count > 0)
+                {
+                    if (
+                        timer.Interval.TotalMilliseconds != 16
+                        || !santaWindow.IsVisible
+                        || GetWindow(overlayHandle, 3) != santaHandle
+                        || (GetWindowLong(santaHandle, GWL_EXSTYLE) & 8) != 0
+                        || (GetWindowLong(overlayHandle, GWL_EXSTYLE) & WS_EX_TRANSPARENT) == 0
+                    )
+                        throw new Exception("Background speed, click-through or stacking failed");
+                    Console.WriteLine(
+                        "Background snow, frost, sleigh and gifts passed at both intervals"
+                    );
                     sample.CloseMainWindow();
                     phase = 4;
                     return;

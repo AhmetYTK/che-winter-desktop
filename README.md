@@ -6,13 +6,15 @@
 
 ChatGPT’de kar yağsın, yazı kutusunun köşeleri buz tutsun. Kızağı görürsen üzerine tıkla, hediyeler düşsün. **Ücretsiz ve açık kaynaklı.** Ek hesap veya API anahtarı gerekmez.
 
-## İndir · v0.11.0 Preview
+## İndir · Preview
 
 | Platform | İndir | İlk kullanım |
 | --- | --- | --- |
-| Windows 10 / 11 | [Windows için indir (.exe)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Windows.exe) | Dosyayı kalıcı bir klasöre kaydet ve aç. Kurulum gerekmez. |
+| Windows 10 / 11 | [Windows için indir (.exe)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.2/che-Winter-Windows.exe) | Dosyayı kalıcı bir klasöre kaydet ve aç. Kurulum gerekmez. |
 | macOS 13 ve üzeri | [Mac için indir (.dmg)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-macOS.dmg) | che Winter’ı Uygulamalar klasörüne sürükleyip aç. |
 | Chrome ve Edge | [Eklentiyi indir (.zip)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Chrome-Edge.zip) | ZIP’i çıkar ve [eklenti kurulumunu](browser/README.md) takip et. |
+
+**Windows Preview 2** otomatik güncellenmez. Eski sürümü tepsiden kapatıp EXE’yi aynı yerde değiştir. Hediye modu ve J şekeri imleci için **Gelişmiş → Güçlü PC modu** seçeneğini aç.
 
 Masaüstü sürümleri ChatGPT uygulamasıyla, eklenti ise bilgisayarda [chatgpt.com](https://chatgpt.com) ile çalışır. Windows dosyası imzasız, Mac uygulaması Apple noter onayından geçmedi. Güvenlik ayarlarını kapatma.
 
@@ -28,4 +30,4 @@ Masaüstü sürümleri ChatGPT uygulamasıyla, eklenti ise bilgisayarda [chatgpt
 
 che studios tarafından geliştirilen bağımsız bir projedir. OpenAI ile resmî bağlantısı yoktur.
 
-[Sürüm notları](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) · [Dosya doğrulama (SHA-256)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/SHA256SUMS.txt) · [Basın kiti](brand/README.md) · [Geliştirme rehberi](DEVELOPMENT.md) · [GPLv3](LICENSE) · [Üçüncü taraf bildirimleri](THIRD_PARTY_NOTICES.md)
+[Windows sürüm notları](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview.2) · [Windows SHA-256](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.2/SHA256SUMS.txt) · [Basın kiti](brand/README.md) · [Geliştirme rehberi](DEVELOPMENT.md) · [GPLv3](LICENSE) · [Üçüncü taraf bildirimleri](THIRD_PARTY_NOTICES.md)

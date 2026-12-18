@@ -44,6 +44,32 @@ try {
     }
     Invoke-WinterButton AdvancedTab
     foreach ($name in 'ComposerSwitch','EcoSwitch','StrongSwitch') { Switch-WinterOption $name }
+    if ($env:GITHUB_ACTIONS -eq 'true') {
+        if ((Find-WinterControl GiftSwitch).Current.IsEnabled) { throw 'Gift mode unlocked by default' }
+        if ((Find-WinterControl CandySwitch).Current.IsEnabled) { throw 'Candy cursor unlocked by default' }
+        $strong=(Find-WinterControl StrongSwitch).GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
+        $strong.Toggle()
+        Start-Sleep -Milliseconds 200
+        Switch-WinterOption CandySwitch
+        $gift=(Find-WinterControl GiftSwitch).GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
+        $gift.Toggle()
+        Start-Sleep -Milliseconds 200
+        $selection=[System.Windows.Automation.SelectionItemPattern]::Pattern
+        $four=(Find-WinterControl FourRows).GetCurrentPattern($selection)
+        $full=(Find-WinterControl FillWindow).GetCurrentPattern($selection)
+        if (!$four.Current.IsSelected) { throw 'Expected four rows by default' }
+        $full.Select()
+        Start-Sleep -Milliseconds 650
+        if (!$full.Current.IsSelected -or $four.Current.IsSelected) { throw 'Fill selection failed' }
+        $folder=if ((Split-Path -Leaf $binary) -eq 'Winter.exe') { 'ChatGPTWinter' } else { 'CheWinterPreview' }
+        if (!(Select-String -Quiet -Path "$env:LOCALAPPDATA/$folder/settings.ini" -Pattern '^fillWindow=1$')) {
+            throw 'Gift preference did not persist'
+        }
+        $four.Select()
+        if (!$four.Current.IsSelected -or $full.Current.IsSelected) { throw 'Four rows selection failed' }
+        $gift.Toggle()
+        $strong.Toggle()
+    }
     Invoke-WinterButton EffectsTab
     Invoke-WinterButton DoneButton
     if ($proc.HasExited) { throw 'Tray exit' }

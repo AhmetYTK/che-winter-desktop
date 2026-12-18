@@ -69,6 +69,31 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="GiftChoice" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Choice" CornerRadius="7" Padding="8,7"
+                                BorderThickness="1" Background="Transparent">
+                            <TextBlock Text="{TemplateBinding Content}" Foreground="#FFFFFF"
+                                       HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Choice" Property="Background" Value="#38383C"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Choice" Property="Background" Value="{StaticResource Accent}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Choice" Property="BorderBrush" Value="#FFADB6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style TargetType="ToggleButton">
             <Setter Property="Width" Value="46"/>
             <Setter Property="Height" Value="26"/>
@@ -223,7 +248,7 @@
                     Background="#38383C"
                     ToolTip="Paneli gizle"/>
             </Grid>
-            <Grid Grid.Row="1">
+            <Grid x:Name="SettingsBody" Grid.Row="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
@@ -420,7 +445,7 @@
                                         <StackPanel Margin="0,0,12,0">
                                             <TextBlock Text="Güçlü PC modu" FontWeight="SemiBold"/>
                                             <TextBlock
-                                                Text="Kar ve buz, arka planda ChatGPT’nin görünen kısmında kalır. Noel Baba yalnız ChatGPT'de görünür."
+                                                Text="Efektler arka planda aynı hızda çalışır. ChatGPT küçültülünce durur."
                                                 Style="{StaticResource Caption}"/>
                                         </StackPanel>
                                         <ToggleButton
@@ -429,10 +454,43 @@
                                             AutomationProperties.Name="Güçlü PC modu"/>
                                     </Grid>
                                     <Border Height="1" Background="#413B41" Margin="0,10"/>
-                                    <TextBlock
-                                        Text="Ekran taraması yok · Yalnız pencere konumu izlenir."
-                                        TextWrapping="Wrap"
-                                        Style="{StaticResource Caption}"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock Text="Hediye modu" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="GiftCaption" TextWrapping="Wrap" Style="{StaticResource Caption}"/>
+                                        </StackPanel>
+                                        <ToggleButton
+                                            x:Name="GiftSwitch"
+                                            Grid.Column="1"
+                                            AutomationProperties.Name="Hediye modu"/>
+                                    </Grid>
+                                    <Border x:Name="GiftOptions" Visibility="Collapsed" Margin="0,10,0,0"
+                                            Background="#19191C" CornerRadius="10" Padding="3">
+                                        <UniformGrid Columns="2">
+                                            <RadioButton x:Name="FourRows" Content="4 sıra" GroupName="GiftHeight"
+                                                         Style="{StaticResource GiftChoice}"/>
+                                            <RadioButton x:Name="FillWindow" Content="Ekranı doldur" GroupName="GiftHeight"
+                                                         Style="{StaticResource GiftChoice}"/>
+                                        </UniformGrid>
+                                    </Border>
+                                    <Border Height="1" Background="#413B41" Margin="0,10"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock Text="J şekeri imleci" FontWeight="SemiBold"/>
+                                            <TextBlock Style="{StaticResource Caption}"
+                                                       Text="ChatGPT üzerindeyken Windows okunu geçici olarak değiştirir. Çıkınca eski ok geri gelir."/>
+                                        </StackPanel>
+                                        <ToggleButton x:Name="CandySwitch" Grid.Column="1"
+                                                      AutomationProperties.Name="J şekeri imleci"/>
+                                    </Grid>
                                 </StackPanel>
                             </Border>
                             <TextBlock Text="DENEYSEL EFEKTLER VE GÜNCELLEME" Style="{StaticResource Section}"/>
@@ -484,7 +542,7 @@
                     </Grid>
                 </ScrollViewer>
             </Grid>
-            <Grid Grid.Row="2" Margin="0,13,0,0">
+            <Grid x:Name="SettingsFooter" Grid.Row="2" Margin="0,13,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
@@ -498,6 +556,33 @@
                     <TextBlock Text="Ayarlar otomatik kaydedilir." Style="{StaticResource Caption}"/>
                 </StackPanel>
                 <Button x:Name="DoneButton" Grid.Column="1" Content="Bitti" Background="#CF293C" Width="76"/>
+            </Grid>
+            <Grid x:Name="ReleaseNotes" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Yenilikler" FontSize="24" FontWeight="Bold" Margin="2,4,0,14"/>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <Border Style="{StaticResource Card}" Padding="17,15">
+                        <StackPanel>
+                            <TextBlock Text="Hediyeler birikiyor" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBlock Style="{StaticResource Caption}"
+                                       Text="Hediyeleri dört sırayla sınırla ya da pencereyi sekiz farklı paketle doldur. İkinci seçenekte fareyi gezdirerek hediyeleri dağıtabilirsin."/>
+                            <Border Height="1" Background="#413B41" Margin="0,13"/>
+                            <TextBlock Text="Daha sakin kızak geçişleri" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBlock Style="{StaticResource Caption}"
+                                       Text="Noel Baba artık 3–5 dakikada bir uğruyor. Güçlü PC modunda efektler arka planda da aynı hızda devam ediyor."/>
+                            <Border Height="1" Background="#413B41" Margin="0,13"/>
+                            <TextBlock Text="J şekeri imleci" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBlock Style="{StaticResource Caption}"
+                                       Text="Gelişmiş sekmesinde Güçlü PC modunu aç. Hediye modunu ve ChatGPT üzerindeyken Windows okunun yerini alan şekeri ayrı ayrı seçebilirsin."/>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+                <Button Grid.Row="2" x:Name="NotesDone" Content="Tamam" Background="{StaticResource Accent}"
+                        Margin="0,16,0,0" Height="40" IsDefault="True"/>
             </Grid>
         </Grid>
     </Border>

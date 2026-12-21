@@ -567,17 +567,13 @@
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                     <Border Style="{StaticResource Card}" Padding="17,15">
                         <StackPanel>
-                            <TextBlock Text="Hediyeler birikiyor" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBlock Text="Standart izinlerle çalışır" FontWeight="SemiBold" Margin="0,0,0,5"/>
                             <TextBlock Style="{StaticResource Caption}"
-                                       Text="Hediyeleri dört sırayla sınırla ya da pencereyi sekiz farklı paketle doldur. İkinci seçenekte fareyi gezdirerek hediyeleri dağıtabilirsin."/>
+                                       Text="che Winter artık yönetici yetkisiyle açılmaz. Uygulamayı normal şekilde başlat. Güvenlik duvarında izin vermen gerekmez."/>
                             <Border Height="1" Background="#413B41" Margin="0,13"/>
-                            <TextBlock Text="Daha sakin kızak geçişleri" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBlock Text="İndirme güvenliği" FontWeight="SemiBold" Margin="0,0,0,5"/>
                             <TextBlock Style="{StaticResource Caption}"
-                                       Text="Noel Baba artık 3–5 dakikada bir uğruyor. Güçlü PC modunda efektler arka planda da aynı hızda devam ediyor."/>
-                            <Border Height="1" Background="#413B41" Margin="0,13"/>
-                            <TextBlock Text="J şekeri imleci" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                            <TextBlock Style="{StaticResource Caption}"
-                                       Text="Gelişmiş sekmesinde Güçlü PC modunu aç. Hediye modunu ve ChatGPT üzerindeyken Windows okunun yerini alan şekeri ayrı ayrı seçebilirsin."/>
+                                       Text="Windows önizlemesini GitHub’daki resmî sürüm sayfasından indir. İmzayı kontrol etmek için proje sayfasındaki doğrulama rehberini kullan."/>
                         </StackPanel>
                     </Border>
                 </ScrollViewer>

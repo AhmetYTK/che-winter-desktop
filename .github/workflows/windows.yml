@@ -1,6 +1,7 @@
 name: Winter Windows validation
 on:
   push:
+    branches: ['**']
     paths-ignore:
       - 'macos/**'
       - '.github/workflows/macos.yml'
@@ -15,10 +16,10 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
       - name: Verify composer growth, collapse and invalidation
@@ -34,7 +35,7 @@ jobs:
       - name: Render synthetic gift preview
         if: github.event.repository.private
         run: ./ComposerTest.exe gift-preview
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: github.event.repository.private
         with:
           name: gift-preview
@@ -44,14 +45,14 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version: '1.26.x'
           cache: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
       - run: go test -v app/manifest.go app/manifest_test.go
@@ -60,12 +61,15 @@ jobs:
         if: success() || failure()
       - run: python build.py store
         if: success() || failure()
+      - name: Check elevated startup and prepare UI hosts
+        shell: powershell
+        run: ./scripts/Startup-Test.ps1
       - shell: powershell
         if: success() || failure()
-        run: ./scripts/Smoke.ps1 -Exe ./app/overlay.exe
+        run: ./scripts/Smoke.ps1 -Exe ./app/UiHost.exe
       - shell: powershell
         if: success() || failure()
-        run: ./scripts/Smoke.ps1 -Exe ./dist/Winter.exe
+        run: ./scripts/Smoke.ps1 -Exe ./dist/UiHost.exe
       - shell: powershell
         if: success() || failure()
         run: ./scripts/Overlay-Test.ps1
@@ -87,13 +91,23 @@ jobs:
         if: failure()
         run: |
           Get-ChildItem "$env:LOCALAPPDATA/CheWinterPreview","$env:LOCALAPPDATA/ChatGPTWinter" -Filter '*-error.log' -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName }
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: success() && github.event.repository.private
         with:
           name: winter-windows-test
           path: |
-            dist/*.exe
+            dist/che-Winter-0.11-Test.exe
+            dist/Winter.exe
+            dist/Winter-Test-Setup.exe
             dist/*.exe.sha256
             dist/*.csv
             app/*.idle.csv
+          retention-days: 7
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: success() && github.ref == 'refs/heads/main' && !github.event.repository.private
+        with:
+          name: windows-preview
+          path: dist/che-Winter-0.11-Test.exe
+          if-no-files-found: error
           retention-days: 7

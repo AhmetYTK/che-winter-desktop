@@ -1,6 +1,6 @@
 # Use only on an isolated Windows runner.
 $ErrorActionPreference = 'Stop'
-$exe = (Resolve-Path './dist/che-Winter-0.11-Test.exe').Path
+$exe = (Resolve-Path './app/UiHost.exe').Path
 $path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 $name = 'che Winter Preview'
 if (Get-ItemProperty -Path $path -Name $name -ErrorAction SilentlyContinue) { throw 'Occupied login entry' }
@@ -40,14 +40,14 @@ try {
     if ($done.Current.IsOffscreen) { throw 'Missing release notes' }
     $done.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
     Start-Sleep -Milliseconds 600
-    if (!(Select-String -Quiet -Path $settings -Pattern '^seenRelease=0[.]11[.]0-preview[.]2$')) {
+    if (!(Select-String -Quiet -Path $settings -Pattern '^seenRelease=0[.]11[.]0-preview[.]5$')) {
         throw 'Release acknowledgment was not saved'
     }
     Stop-Preview $proc
     $proc = Start-Process $exe -PassThru
     Switch-Login $proc
     $command = Get-ItemPropertyValue $path $name
-    if ($command -ne ('"' + $exe + '" /background')) { throw 'Unexpected command' }
+    if ($command -ne ('"' + (Resolve-Path './app/overlay.exe').Path + '" /background')) { throw 'Unexpected command' }
     Stop-Preview $proc
     $proc = Start-Process $exe -ArgumentList '/background' -PassThru
     Start-Sleep -Seconds 3

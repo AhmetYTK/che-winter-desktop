@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Security.Principal;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,7 +15,7 @@ using Path = System.IO.Path;
 [assembly: System.Reflection.AssemblyProduct("ChatGPT Winter")]
 [assembly: System.Reflection.AssemblyCompany("che studios")]
 [assembly: System.Reflection.AssemblyDescription("Independent winter desktop overlay")]
-[assembly: System.Reflection.AssemblyInformationalVersion("0.11.0-preview.2")]
+[assembly: System.Reflection.AssemblyInformationalVersion("0.11.0-preview.5")]
 [assembly: System.Reflection.AssemblyVersion("0.11.0.0")]
 [assembly: System.Reflection.AssemblyFileVersion("0.11.0.0")]
 
@@ -27,6 +28,22 @@ namespace WinterOverlay
         {
             try
             {
+                // Check the effective Windows token, never an account name or setting.
+                using (var identity = WindowsIdentity.GetCurrent())
+                {
+                    if (new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator))
+                    {
+                        Environment.ExitCode = 5; // ERROR_ACCESS_DENIED
+                        if (Array.IndexOf(Environment.GetCommandLineArgs(), "/background") < 1)
+                            MessageBox.Show(
+                                "che Winter yönetici yetkisiyle çalışmaz. Uygulamayı normal şekilde aç.",
+                                "che Winter",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Information
+                            );
+                        return;
+                    }
+                }
                 Run();
             }
             catch (Exception ex)

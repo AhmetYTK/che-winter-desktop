@@ -82,7 +82,7 @@ New-Item -ItemType Directory -Force $settings | Out-Null
 $rate=if ($FastSnow) {60} else {30}
 $gifts=[int]$BackgroundGifts.IsPresent
 Set-Content "$settings/settings.ini" -Value 'strong=1','snow=1', 'composerFrost=0',"candyArrow=$([int]$checkArrow)","santa=$gifts","giftMode=$gifts","fillWindow=$gifts","fastSnow=$([int]$FastSnow.IsPresent)" -Encoding ASCII
-$winter=Start-Process ./dist/che-Winter-0.11-Test.exe -PassThru
+$winter=Start-Process ./app/UiHost.exe -PassThru
 try {
     Start-Sleep -Seconds 2
     $sample=if ($BackgroundGifts) {

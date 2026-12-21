@@ -26,6 +26,17 @@ codesign --verify --strict --verbose "$app"
 pid=$!
 sleep 4
 kill -0 "$pid"
+"$exe" &
+second=$!
+sleep 2
+if kill -0 "$second" 2>/dev/null; then
+    kill "$second" "$pid"
+    echo "Duplicate instance still running"
+    exit 1
+fi
+wait "$second"
+kill -0 "$pid"
+echo "Single instance launch passed"
 kill "$pid"
 wait "$pid" || true
 ln -s /Applications "$work/image/Applications"

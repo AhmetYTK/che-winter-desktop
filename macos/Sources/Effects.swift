@@ -43,7 +43,7 @@ enum Route: CaseIterable {
 final class Effects: CALayer {
     let pile = GiftPile()
     private let candy = CALayer()
-    let snow = CAEmitterLayer()
+    let snow = CALayer()
     let rim = CALayer()
     let frost = CAShapeLayer()
     private let sleigh = CALayer()
@@ -55,8 +55,6 @@ final class Effects: CALayer {
         super.init()
         masksToBounds = true
         cornerRadius = 12
-        snow.emitterShape = .line
-        snow.emitterMode = .surface
         rim.backgroundColor = NSColor.white.withAlphaComponent(0.42).cgColor
         frost.fillColor = nil
         frost.strokeColor = NSColor(calibratedRed: 0.71, green: 0.88, blue: 1, alpha: 0.46).cgColor
@@ -98,28 +96,46 @@ final class Effects: CALayer {
         rim.frame = CGRect(x: 0, y: size.height - 2, width: size.width, height: 2)
         rim.isHidden = !options.rim
         if !options.frost { showFrost(nil) }
-        snow.frame = bounds
-        snow.emitterPosition = CGPoint(x: size.width / 2, y: size.height + 5)
-        snow.emitterSize = CGSize(width: size.width, height: 1)
-        snow.isHidden = !options.snow
-        let cell = CAEmitterCell()
-        cell.contents = Art.flake
-        cell.scale = 0.27
-        cell.scaleRange = 0.15
-        cell.emissionLongitude = -.pi / 2
-        cell.emissionRange = 0.23
-        cell.velocity = CGFloat(44 + 100 * options.speed)
-        cell.velocityRange = 12
-        cell.lifetime = Float((size.height + 12) / (cell.velocity - 14))
-        let count = min(320, size.width * size.height / 4700) * options.density
-        cell.birthRate = Float(count * (options.eco ? 0.38 : 1)) / cell.lifetime
-        cell.alphaRange = 0.2
-        snow.emitterCells = options.snow ? [cell] : []
+        if snow.frame.size != size || configured?.snow != options.snow ||
+            configured?.speed != options.speed || configured?.density != options.density ||
+            configured?.eco != options.eco {
+            configureSnow(options)
+        }
         if !options.collecting || configured?.fill != options.fill { pile.clear() }
         configured = options
         if pile.layer.superlayer == nil { insertSublayer(pile.layer, below: sleigh) }
         layoutPile()
         pointer(nil)
+    }
+
+    // Start at staggered phases so snow is visible immediately, even on a short visit.
+    private func configureSnow(_ options: Options) {
+        snow.frame = bounds
+        snow.sublayers = nil
+        snow.isHidden = !options.snow
+        guard options.snow else { return }
+        let size = bounds.size
+        let density = options.density * (options.eco ? 0.38 : 1)
+        let count = max(6, Int(min(260, size.width * size.height / 4700) * density))
+        for index in 0..<count {
+            let flake = CALayer()
+            let diameter = CGFloat.random(in: 2.2...4.8)
+            flake.bounds.size = CGSize(width: diameter, height: diameter)
+            flake.contents = Art.flake
+            flake.opacity = Float.random(in: 0.54...1)
+            let x = CGFloat.random(in: 0...size.width)
+            let start = CGPoint(x: x, y: size.height + 4)
+            let end = CGPoint(x: x + CGFloat.random(in: -36...36), y: -4)
+            let motion = CABasicAnimation(keyPath: "position")
+            motion.fromValue = NSValue(point: start)
+            motion.toValue = NSValue(point: end)
+            motion.duration = Double(size.height + 8) / (44 + 100 * options.speed) * Double.random(in: 0.8...1.3)
+            motion.timeOffset = motion.duration * Double(index) / Double(count)
+            motion.repeatCount = .infinity
+            flake.position = start
+            snow.addSublayer(flake)
+            flake.add(motion, forKey: "snowfall")
+        }
     }
 
     private func layoutPile() {

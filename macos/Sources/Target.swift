@@ -24,14 +24,35 @@ struct Target: Equatable {
         return nil
     }
 
+    static func matches(bundle: String?, name: String?) -> Bool {
+        guard let id = bundle?.lowercased() else { return false }
+        return id == "com.openai.chat" || id == "com.openai.chatgpt" ||
+            (id.hasPrefix("com.openai.") && name == "ChatGPT")
+    }
+
+    static var apps: [NSRunningApplication] {
+        NSWorkspace.shared.runningApplications.filter {
+            !$0.isTerminated && matches(bundle: $0.bundleIdentifier, name: $0.localizedName)
+        }
+    }
+
+    static var hint: String {
+        let running = apps
+        if running.isEmpty { return "ChatGPT masaüstü uygulamasını aç." }
+        if running.allSatisfy({ $0.isHidden }) { return "ChatGPT gizli. Pencereyi göster." }
+        if !running.contains(where: { $0.isActive }) { return "ChatGPT’yi öne getir veya arka planı aç." }
+        return "Sohbet penceresini büyüt veya Dock’tan geri getir."
+    }
+
     static func current(background: Bool) -> Target? {
-        guard let app = NSRunningApplication.runningApplications(
-            withBundleIdentifier: "com.openai.chat").first(where: { !$0.isHidden && !$0.isTerminated }),
-              background || app.isActive,
-              let windows = CGWindowListCopyWindowInfo(
-                [.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID
-              ) as? [[String: Any]] else { return nil }
-        return find(pid: app.processIdentifier, windows: windows)
+        let candidates = apps.filter { !$0.isHidden && (background || $0.isActive) }
+        guard !candidates.isEmpty, let windows = CGWindowListCopyWindowInfo(
+            [.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID
+        ) as? [[String: Any]] else { return nil }
+        for app in candidates.sorted(by: { $0.isActive && !$1.isActive }) {
+            if let target = find(pid: app.processIdentifier, windows: windows) { return target }
+        }
+        return nil
     }
 
     // Accessibility and Quartz use a top-left origin. The effect layer starts at bottom left.

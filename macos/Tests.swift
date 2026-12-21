@@ -4,6 +4,9 @@ import AppKit
 struct Tests {
     static func main() throws {
         _ = NSApplication.shared
+        precondition(Target.matches(bundle: "com.openai.chat", name: nil))
+        precondition(Target.matches(bundle: "com.openai.chatgpt", name: "ChatGPT"))
+        precondition(!Target.matches(bundle: "org.example.browser", name: "ChatGPT"))
         let bounds = CGRect(x: -900, y: -120, width: 800, height: 610)
         let target = Target(pid: 12, number: 45, bounds: bounds)
         let row: [String: Any] = [
@@ -26,9 +29,10 @@ struct Tests {
         precondition(target.composerFrame(bounds) == nil)
         effects.showFrost(nil)
         precondition(effects.frost.isHidden)
-        let normal = effects.snow.emitterCells!.first!.birthRate
+        precondition(effects.snow.sublayers?.first?.animation(forKey: "snowfall") != nil)
+        let normal = effects.snow.sublayers!.count
         effects.configure(size: bounds.size, options: Options(eco: true))
-        precondition(effects.snow.emitterCells!.first!.birthRate < normal)
+        precondition(effects.snow.sublayers!.count < normal)
         for route in Route.allCases {
             for reverse in [true, false] {
                 let middle = route.point(0.5, size: bounds.size, reverse: reverse)
@@ -69,6 +73,9 @@ struct Tests {
         let fixture = NSWindow(contentRect: NSRect(x: 30, y: 40, width: 620, height: 420),
                                styleMask: [.borderless], backing: .buffered, defer: false)
         fixture.orderFrontRegardless()
+        let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as! [[String: Any]]
+        precondition(Target.find(pid: getpid(), windows: windows)?.number == fixture.windowNumber)
+        print("Actual Quartz window discovery and snow animation passed")
         var visible = true
         let controller = Winter { _ in
             guard visible else { return nil }

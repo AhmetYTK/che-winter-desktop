@@ -96,6 +96,22 @@ final class Winter: ObservableObject {
         timer = repeating
     }
 
+    func demonstrate() {
+        guard let app = Target.apps.first(where: { $0.isActive }) ?? Target.apps.first else {
+            status = Target.hint
+            return
+        }
+        var demo = options
+        demo.enabled = true
+        demo.snow = true
+        demo.santa = true
+        options = demo
+        pendingFlight = true
+        app.unhide()
+        app.activate(options: [.activateIgnoringOtherApps])
+        refresh()
+    }
+
     func launchSleigh() {
         pendingFlight = true
         tick()
@@ -138,8 +154,9 @@ final class Winter: ObservableObject {
                 worker.async { [reader] in reader.reset() }
                 panel.orderOut(nil)
                 target = nil
+                lastActive = false
             }
-            let message = options.enabled ? "ChatGPT penceresi bekleniyor" : "Duraklatıldı"
+            let message = options.enabled ? Target.hint : "Duraklatıldı"
             if status != message { status = message }
             return
         }
@@ -152,9 +169,16 @@ final class Winter: ObservableObject {
                 nextRead = 0
                 effects.showFrost(nil)
             }
+            if panel.frame != frame { panel.setFrame(frame, display: true) }
             if effects.superlayer == nil { panel.contentView?.layer?.addSublayer(effects) }
-            if panel.frame != frame { panel.setFrame(frame, display: false) }
-            panel.order(.above, relativeTo: current.number)
+            // Floating panels must return to the target's level as soon as focus changes.
+            if active && (!lastActive || current != target || !panel.isVisible) {
+                panel.level = .floating
+                panel.orderFrontRegardless()
+            } else if !active {
+                panel.level = .normal
+                panel.order(.above, relativeTo: current.number)
+            }
             target = current
             lastActive = active
             lastOrder = now
@@ -287,6 +311,9 @@ struct Controls: View {
                 Toggle("Kış teması", isOn: $winter.options.enabled).labelsHidden()
             }
             Text(winter.status).font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("ChatGPT’de karı ve kızağı dene") { winter.demonstrate() }
+                .buttonStyle(.borderedProminent)
             Divider()
             Toggle("Kar yağışı", isOn: $winter.options.snow)
             Slider(value: $winter.options.density, in: 0.1...1) { Text("Yoğunluk") }
@@ -337,8 +364,8 @@ struct Controls: View {
             }
             if seenBuild != build {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Yenilikler").bold()
-                    Text("Kızak 3–5 dakikada bir geçer. Güçlü Mac’te efektler arka planda sürer. Ekranı doldur modunda hediyeleri fareyle dağıt.")
+                    Text("che Winter’a hoş geldin").bold()
+                    Text("Ayarları kapatsan da che Winter çalışır. Tekrar açmak için menü çubuğundaki kar tanesine tıkla. Kar ve kızak için izin gerekmez.")
                         .fixedSize(horizontal: false, vertical: true)
                     Button("Tamam") { seenBuild = build }
                 }.font(.caption).padding(10).background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
@@ -353,14 +380,6 @@ struct Controls: View {
 }
 
 #if !FIXTURE
-final class WinterDelegate: NSObject, NSApplicationDelegate {
-    lazy var winter = Winter()
-
-    func applicationDidFinishLaunching(_ notification: Notification) {
-        _ = winter
-    }
-}
-
 @main
 struct WinterApp: App {
     @NSApplicationDelegateAdaptor(WinterDelegate.self) private var delegate

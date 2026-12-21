@@ -11,8 +11,10 @@ ChatGPT’de kar yağsın, yazı kutusunun köşeleri buz tutsun. Kızağı gör
 | Platform | İndir | İlk kullanım |
 | --- | --- | --- |
 | Windows 10 / 11 | [Windows için indir (.exe)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.2/che-Winter-Windows.exe) | Dosyayı kalıcı bir klasöre kaydet ve aç. Kurulum gerekmez. |
-| macOS 13 ve üzeri | [Mac için indir (.dmg)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-macOS.dmg) | che Winter’ı Uygulamalar klasörüne sürükleyip aç. |
+| macOS 13 ve üzeri | [Mac için indir (.dmg)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.3/che-Winter-macOS.dmg) | che Winter’ı Uygulamalar klasörüne sürükleyip aç. |
 | Chrome ve Edge | [Eklentiyi indir (.zip)](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Chrome-Edge.zip) | ZIP’i çıkar ve [eklenti kurulumunu](browser/README.md) takip et. |
+
+**Mac Preview 2** için menü çubuğundaki kar tanesinden **Güçlü Mac**’i seç. Hediye modunu ve imlecin yanındaki J şekerini buradan açabilirsin. [Kurulum ve güncelleme](macos/README.md)
 
 **Windows Preview 2** otomatik güncellenmez. Eski sürümü tepsiden kapatıp EXE’yi aynı yerde değiştir. Hediye modu ve J şekeri imleci için **Gelişmiş → Güçlü PC modu** seçeneğini aç.
 

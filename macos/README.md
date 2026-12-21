@@ -4,7 +4,7 @@ ChatGPT’nin Mac uygulamasına kar, buz ve hediyeler bırakan bir kızak ekler.
 
 ## Denemek için
 
-[Hazır DMG paketini indir](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-macOS.dmg) veya Xcode kurulu bir Mac’te proje kökünden `bash macos/build.sh` çalıştır. Betik testlerden sonra `dist/che-Winter-macOS.dmg` oluşturur. Disk görüntüsünü aç, che Winter’ı Uygulamalar’a sürükle ve başlat. Ayarlar menü çubuğundaki kar tanesinde.
+[Hazır DMG paketini indir](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.3/che-Winter-macOS.dmg) veya Xcode kurulu bir Mac’te proje kökünden `bash macos/build.sh` çalıştır. Betik testlerden sonra `dist/che-Winter-macOS.dmg` oluşturur. Disk görüntüsünü aç, che Winter’ı Uygulamalar’a sürükle ve başlat. Ayarlar menü çubuğundaki kar tanesinde.
 
 Her oturumda otomatik açılması için kar tanesi menüsünde **Oturum açınca başlat** seçeneğini aç. Mac onay isterse Sistem Ayarları’nda Giriş Öğeleri bölümünden izin ver.
 
@@ -16,6 +16,16 @@ Her oturumda otomatik açılması için kar tanesi menüsünde **Oturum açınca
 - Çıkmak için kar tanesine tıkla ve Çıkış’ı seç. Kaldırırken uygulamayı silip verdiğin izni kaldırabilirsin.
 
 Efektler yerel çalışır. Ekran görüntüsü alınmaz, mesajlar ve tuşlar kaydedilmez. Otomatik güncelleme yoktur.
+
+## Preview 2
+
+Güncellemek için önce menü çubuğundaki kar tanesinden Çıkış’ı seç. Yeni uygulamayı eskisinin üzerine kopyala. Buzlanmayı kullanıyorsan gerekirse Erişilebilirlik iznini yeniden kontrol et.
+
+Kızak 3–5 dakikada bir görünür. Kar tanesinden **Güçlü Mac**’i seçersen ChatGPT arka planda görünürken efektler aynı hızda sürer. Pencereyi küçültünce efektler gizlenir.
+
+- **Hediye modu** için Noel Baba’yı da aç. **4 sıra** en fazla dört sıra biriktirir. Buzlanma yazı alanını bulduğunda bu alanı boş bırakır.
+- **Ekranı doldur** modunda hediyeler her geçişte birikir. Fareyi üzerlerinde gezdirerek dağıt. Tümünü temizlemek için hediye modunu kapat.
+- **J şekeri** yalnızca ChatGPT öndeyken imlecin yanında görünür. Sistem imleci değişmez.
 
 ## Doğrulama
 

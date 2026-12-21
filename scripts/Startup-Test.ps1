@@ -18,7 +18,8 @@ foreach ($binary in './dist/che-Winter-0.11-Test.exe','./dist/Winter.exe') {
 }
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 foreach ($binary in './app/overlay.exe','./dist/Winter.exe') {
+    $binary = (Resolve-Path $binary).Path
     $hostPath = Join-Path (Split-Path $binary) 'UiHost.exe'
-    & $compiler /nologo /target:winexe "/reference:$binary" "/out:$hostPath" ./scripts/UiHost.cs
+    & $compiler /nologo /target:winexe /platform:x64 "/reference:$binary" "/out:$hostPath" "$PSScriptRoot\UiHost.cs"
     if ($LASTEXITCODE) { throw 'UI host compilation failed' }
 }

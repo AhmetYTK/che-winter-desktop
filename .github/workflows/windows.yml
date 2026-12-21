@@ -69,7 +69,7 @@ jobs:
         run: ./scripts/Smoke.ps1 -Exe ./app/UiHost.exe
       - shell: powershell
         if: success() || failure()
-        run: ./scripts/Smoke.ps1 -Exe ./dist/UiHost.exe
+        run: ./scripts/Smoke.ps1 -Exe ./dist/UiHost.exe -Store
       - shell: powershell
         if: success() || failure()
         run: ./scripts/Overlay-Test.ps1
@@ -104,6 +104,11 @@ jobs:
             app/*.idle.csv
           retention-days: 7
 
+      - name: Confirm the preview still matches the tested binary
+        run: |
+          $actual = (Get-FileHash ./dist/che-Winter-0.11-Test.exe).Hash
+          if ($actual -ne (Get-FileHash ./app/overlay.exe).Hash) { throw 'Preview changed' }
+          Write-Host "Preview SHA-256 $actual"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: success() && github.ref == 'refs/heads/main' && !github.event.repository.private
         with:

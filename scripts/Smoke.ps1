@@ -1,5 +1,5 @@
 # Run in a fresh Windows PowerShell process on an isolated Windows runner.
-param([Parameter(Mandatory)][string]$Exe)
+param([Parameter(Mandatory)][string]$Exe, [switch]$Store)
 $ErrorActionPreference='Stop'
 $binary=(Resolve-Path $Exe).Path
 $proc=Start-Process -FilePath $binary -PassThru
@@ -61,7 +61,7 @@ try {
         $full.Select()
         Start-Sleep -Milliseconds 650
         if (!$full.Current.IsSelected -or $four.Current.IsSelected) { throw 'Fill selection failed' }
-        $folder=if ((Split-Path -Leaf $binary) -eq 'Winter.exe') { 'ChatGPTWinter' } else { 'CheWinterPreview' }
+        $folder=if ($Store -or (Split-Path -Leaf $binary) -eq 'Winter.exe') { 'ChatGPTWinter' } else { 'CheWinterPreview' }
         if (!(Select-String -Quiet -Path "$env:LOCALAPPDATA/$folder/settings.ini" -Pattern '^fillWindow=1$')) {
             throw 'Gift preference did not persist'
         }
@@ -74,7 +74,7 @@ try {
     Invoke-WinterButton DoneButton
     if ($proc.HasExited) { throw 'Tray exit' }
     & "$PSScriptRoot/Measure-Winter.ps1" -ProcessId $proc.Id -Seconds 10 -Scenario idle -Output "$binary.idle.csv"
-    $eventName=if ((Split-Path -Leaf $binary) -eq 'Winter.exe') { 'Local\CheWinterStoreExit_v1' } else { 'Local\ChatGPTWinterUpdateExit_v1' }
+    $eventName=if ($Store -or (Split-Path -Leaf $binary) -eq 'Winter.exe') { 'Local\CheWinterStoreExit_v1' } else { 'Local\ChatGPTWinterUpdateExit_v1' }
     $signal=[Threading.EventWaitHandle]::OpenExisting($eventName)
     try { $signal.Set() | Out-Null } finally { $signal.Dispose() }
     if (!$proc.WaitForExit(5000) -or $proc.ExitCode -ne 0) { throw 'Shutdown failed' }

@@ -11,6 +11,15 @@ struct Options: Codable, Equatable {
     var santa = true
     var eco = false
     var background = false
+    // Missing keys in Preview 1 preferences decode as nil.
+    var performance: Bool?
+    var gifts: Bool?
+    var fill: Bool?
+    var candy: Bool?
+
+    var fast: Bool { performance == true && !eco }
+    var collecting: Bool { fast && santa && gifts == true }
+    var showInBackground: Bool { fast || background }
 }
 
 enum Route: CaseIterable {
@@ -32,6 +41,8 @@ enum Route: CaseIterable {
 }
 
 final class Effects: CALayer {
+    let pile = GiftPile()
+    private let candy = CALayer()
     let snow = CAEmitterLayer()
     let rim = CALayer()
     let frost = CAShapeLayer()
@@ -61,17 +72,26 @@ final class Effects: CALayer {
         }
         sleigh.bounds.size = CGSize(width: 206, height: 68)
         sleigh.contents = Art.sleigh
-        for layer in [snow, rim, frost, sleigh] as [CALayer] {
+        candy.contents = Art.candy
+        candy.bounds.size = CGSize(width: 24, height: 27)
+        for layer in [snow, rim, frost, sleigh, candy] as [CALayer] {
             layer.isHidden = true
             addSublayer(layer)
         }
+    }
+
+    func pointer(_ point: CGPoint?) {
+        let local = point.flatMap { bounds.contains($0) ? $0 : nil }
+        candy.isHidden = local == nil || configured?.fast != true || configured?.candy != true
+        if let local, !candy.isHidden { candy.position = CGPoint(x: local.x + 14, y: local.y - 17) }
+        pile.sweep(to: local)
     }
 
     override init(layer: Any) { super.init(layer: layer) }
     required init?(coder: NSCoder) { fatalError("Programmatic layer") }
 
     func configure(size: CGSize, options: Options) {
-        guard configured != options || bounds.size != size else { return }
+        guard configured != options || bounds.size != size else { layoutPile(); return }
         if bounds.size != size || !options.santa { stopFlight() }
         bounds.size = size
         position = CGPoint(x: size.width / 2, y: size.height / 2)
@@ -95,10 +115,20 @@ final class Effects: CALayer {
         cell.birthRate = Float(count * (options.eco ? 0.38 : 1)) / cell.lifetime
         cell.alphaRange = 0.2
         snow.emitterCells = options.snow ? [cell] : []
+        if !options.collecting || configured?.fill != options.fill { pile.clear() }
         configured = options
+        if pile.layer.superlayer == nil { insertSublayer(pile.layer, below: sleigh) }
+        layoutPile()
+        pointer(nil)
+    }
+
+    private func layoutPile() {
+        guard let options = configured, options.collecting else { return }
+        pile.layout(bounds.size, fill: options.fill == true, avoiding: frost.isHidden ? nil : frost.frame)
     }
 
     func showFrost(_ rect: CGRect?) {
+        defer { layoutPile() }
         guard let rect else { frost.isHidden = true; return }
         if !frost.isHidden && frost.frame == rect { return }
         frost.isHidden = false
@@ -139,7 +169,12 @@ final class Effects: CALayer {
     }
 
     func drop() {
-        guard presents.count < 18, let point = sleigh.presentation()?.position, bounds.contains(point) else { return }
+        guard let point = sleigh.presentation()?.position, bounds.contains(point) else { return }
+        if configured?.collecting == true {
+            pile.drop(from: point)
+            return
+        }
+        guard presents.count < 18 else { return }
         for offset in [-18, 0, 18] {
             let box = CALayer()
             box.contents = Art.gift

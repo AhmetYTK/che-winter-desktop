@@ -71,3 +71,45 @@ enum Art {
         NSGraphicsContext.restoreGraphicsState()
     }
 }
+
+extension Art {
+    static let parcels: [CGImage] = [0xc92746, 0x158567, 0x3886aa, 0xe69236, 0x88508d].map { rgb in
+        image(36, 36) { c in
+            c.setFillColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat((rgb >> 8) & 255) / 255,
+                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+            c.addPath(CGPath(roundedRect: CGRect(x: 4, y: 1, width: 28, height: 23),
+                             cornerWidth: 4, cornerHeight: 4, transform: nil))
+            c.fillPath()
+            c.fill(CGRect(x: 2, y: 19, width: 32, height: 7))
+            c.setFillColor(gray: 0, alpha: 0.18)
+            c.fill(CGRect(x: 4, y: 17, width: 28, height: 2))
+            c.setFillColor(red: 1, green: 0.88, blue: 0.6, alpha: 1)
+            c.fill(CGRect(x: 15, y: 1, width: 6, height: 26))
+            c.setStrokeColor(red: 1, green: 0.88, blue: 0.6, alpha: 1)
+            c.setLineWidth(3)
+            for x: CGFloat in [9, 18] {
+                c.strokeEllipse(in: CGRect(x: x, y: 26, width: 9, height: 8))
+            }
+            c.setFillColor(gray: 1, alpha: 0.9)
+            for x: CGFloat in [9, 26] { c.fillEllipse(in: CGRect(x: x, y: 8, width: 2, height: 2)) }
+        }
+    }
+
+    static let candy = image(32, 36) { c in
+        c.translateBy(x: 5, y: 33)
+        c.rotate(by: 0.37)
+        let path = CGMutablePath()
+        path.move(to: .zero)
+        path.addLine(to: CGPoint(x: 0, y: -23))
+        path.addArc(center: CGPoint(x: 7, y: -23), radius: 7, startAngle: .pi, endAngle: 2 * .pi, clockwise: false)
+        c.setLineWidth(6)
+        c.setStrokeColor(gray: 1, alpha: 1)
+        c.addPath(path)
+        c.strokePath()
+        c.setLineCap(.butt)
+        c.setLineDash(phase: 0, lengths: [4, 5])
+        c.setStrokeColor(red: 0.88, green: 0.08, blue: 0.2, alpha: 1)
+        c.addPath(path)
+        c.strokePath()
+    }
+}

@@ -40,6 +40,32 @@ struct Tests {
         let encoded = try JSONEncoder().encode(options)
         let decoded = try JSONDecoder().decode(Options.self, from: encoded)
         precondition(decoded == options)
+        var legacy = try JSONSerialization.jsonObject(with: encoded) as! [String: Any]
+        legacy.removeValue(forKey: "performance")
+        let restored = try JSONDecoder().decode(Options.self, from: JSONSerialization.data(withJSONObject: legacy))
+        precondition(restored.frost && !restored.fast && !restored.collecting)
+        var high = Options(performance: true, gifts: true, fill: true)
+        precondition(high.showInBackground && high.collecting)
+        high.eco = true
+        precondition(!high.fast && !high.collecting)
+        let pile = GiftPile()
+        let area = CGSize(width: 360, height: 360)
+        pile.layout(area, fill: false, avoiding: nil)
+        for _ in 0..<100 { pile.drop(from: CGPoint(x: 120, y: 250)) }
+        precondition(pile.count == 72)
+        pile.layout(area, fill: false, avoiding: CGRect(x: 0, y: 26, width: 360, height: 80))
+        precondition(pile.count == 18)
+        pile.clear()
+        pile.layout(area, fill: true, avoiding: nil)
+        for _ in 0..<110 { pile.drop(from: CGPoint(x: 150, y: 300)) }
+        precondition(pile.count == 100)
+        pile.layer.sublayers?.forEach { $0.removeAllAnimations() }
+        pile.sweep(to: CGPoint(x: 0, y: 18))
+        pile.sweep(to: CGPoint(x: 359, y: 18))
+        precondition(pile.count == 70)
+        pile.clear()
+        precondition(pile.count == 0 && (pile.layer.sublayers ?? []).isEmpty)
+        print("Migration, performance, stacking, composer clearance and pointer sweep passed")
         let fixture = NSWindow(contentRect: NSRect(x: 30, y: 40, width: 620, height: 420),
                                styleMask: [.borderless], backing: .buffered, defer: false)
         fixture.orderFrontRegardless()

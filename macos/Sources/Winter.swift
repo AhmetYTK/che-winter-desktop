@@ -19,11 +19,14 @@ final class Winter: ObservableObject {
     private let reader = ComposerReader()
     private var target: Target?
     private var timer: Timer?
+    private var pointerTimer: Timer?
     private var busy = false
     private var geometryToken: NSObjectProtocol?
     private var geometryDirty = false
     private var nextRead = 0.0
-    private var nextFlight = 0.0
+    private var nextFlight = Double.random(in: 180...300)
+    private var previousTick = CACurrentMediaTime()
+    private var windowID: Int?
     private var nextDrop = Double.infinity
     private var lastOrder = 0.0
     private var generation = 0
@@ -62,6 +65,7 @@ final class Winter: ObservableObject {
     deinit {
         if let geometryToken { NotificationCenter.default.removeObserver(geometryToken) }
         timer?.invalidate()
+        pointerTimer?.invalidate()
         worker.async { [reader] in reader.reset() }
     }
 
@@ -71,10 +75,13 @@ final class Winter: ObservableObject {
         if !options.enabled || !options.santa { pendingFlight = false }
         generation += 1
         nextRead = 0
-        nextDrop = .infinity
-        nextFlight = CACurrentMediaTime() + 8
-        effects.stopFlight()
-        effects.showFrost(nil)
+        if !options.santa || !options.enabled {
+            effects.stopFlight()
+            effects.pile.clear()
+            windowID = nil
+            nextDrop = .infinity
+        }
+        if !options.frost { effects.showFrost(nil) }
         tick()
         guard options.enabled else { return }
         let interval = target == nil ? 0.8 : (options.eco ? 0.18 : 0.075)
@@ -94,13 +101,35 @@ final class Winter: ObservableObject {
         tick()
     }
 
+    private func trackPointer(_ enabled: Bool) {
+        guard enabled != (pointerTimer != nil) else { return }
+        pointerTimer?.invalidate()
+        pointerTimer = nil
+        guard enabled else {
+            effects.pointer(nil)
+            return
+        }
+        let timer = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            self.effects.pointer(self.panel.convertPoint(fromScreen: NSEvent.mouseLocation))
+            CATransaction.commit()
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        pointerTimer = timer
+    }
+
     private func tick() {
         let now = CACurrentMediaTime()
+        let elapsed = min(1, now - previousTick)
+        previousTick = now
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         defer { CATransaction.commit() }
         guard options.enabled, let screen = NSScreen.screens.first,
-              let current = locate(options.background) else {
+              let current = locate(options.showInBackground) else {
+            trackPointer(false)
             if target != nil {
                 generation += 1
                 effects.stopFlight()
@@ -130,18 +159,34 @@ final class Winter: ObservableObject {
             lastActive = active
             lastOrder = now
         }
+        if current.number != windowID {
+            effects.stopFlight()
+            effects.pile.clear()
+            windowID = current.number
+        }
         effects.configure(size: frame.size, options: options)
-        if !active || !options.santa {
+        effects.pile.prune()
+        let interactive = options.fast && (options.candy == true ||
+            (options.collecting && options.fill == true && effects.pile.count > 0))
+        trackPointer(active && interactive)
+        if (!active && !options.fast) || !options.santa {
             effects.stopFlight()
             nextDrop = .infinity
-        } else if pendingFlight || now >= nextFlight {
+            return updateFrost(now, current)
+        }
+        nextFlight -= elapsed
+        if pendingFlight || nextFlight <= 0 {
             pendingFlight = false
             effects.fly()
-            nextFlight = now + .random(in: 36...85)
-            nextDrop = now + 3
+            nextFlight = .random(in: 180...300)
+            nextDrop = now + (options.collecting ? 0.15 : 3)
         } else if now >= nextDrop {
             effects.drop()
-            nextDrop = .infinity
+            if options.collecting, effects.sleighFrame != nil {
+                nextDrop = now + (options.fill == true ? 0.065 : 0.18)
+            } else {
+                nextDrop = .infinity
+            }
         }
 
         if active, let area = effects.sleighFrame,
@@ -149,13 +194,17 @@ final class Winter: ObservableObject {
             let pressed = NSEvent.pressedMouseButtons & 1 != 0
             if pressed && !mouseDown {
                 effects.drop()
-                nextDrop = .infinity
+                if !options.collecting { nextDrop = .infinity }
             }
             mouseDown = pressed
         } else {
             mouseDown = false
         }
 
+        updateFrost(now, current)
+    }
+
+    private func updateFrost(_ now: Double, _ current: Target) {
         guard options.frost else {
             if status != "ChatGPT bulundu" { status = "ChatGPT bulundu" }
             return
@@ -221,9 +270,16 @@ struct LoginControl: View {
 
 struct Controls: View {
     @ObservedObject var winter: Winter
+    @AppStorage("seenMacBuild") private var seenBuild = ""
+    private let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "2"
+
+    private func preference(_ key: WritableKeyPath<Options, Bool?>) -> Binding<Bool> {
+        Binding(get: { winter.options[keyPath: key] ?? false },
+                set: { winter.options[keyPath: key] = $0 })
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: "snowflake").font(.title).foregroundStyle(.cyan)
                 Text("che Winter").font(.title2.bold())
@@ -246,8 +302,31 @@ struct Controls: View {
                 .font(.caption)
             }
             Toggle("Noel Baba ve hediyeler", isOn: $winter.options.santa)
-            Toggle("Düşük güç modu", isOn: $winter.options.eco)
-            Toggle("Arka planda göster", isOn: $winter.options.background)
+            Picker("Performans", selection: Binding(
+                get: { winter.options.eco ? 0 : (winter.options.fast ? 2 : 1) },
+                set: { mode in
+                    var updated = winter.options
+                    updated.eco = mode == 0
+                    updated.performance = mode == 2
+                    winter.options = updated
+                }
+            )) {
+                Text("Tasarruf").tag(0)
+                Text("Normal").tag(1)
+                Text("Güçlü Mac").tag(2)
+            }.pickerStyle(.segmented).labelsHidden()
+            if winter.options.fast {
+                Toggle("J şekeri imlecin yanında", isOn: preference(\.candy))
+                Toggle("Hediye modu", isOn: preference(\.gifts)).disabled(!winter.options.santa)
+                if winter.options.collecting {
+                    Picker("Hediyeler", selection: preference(\.fill)) {
+                        Text("4 sıra").tag(false)
+                        Text("Ekranı doldur").tag(true)
+                    }.pickerStyle(.segmented).labelsHidden()
+                }
+            } else {
+                Toggle("Arka planda göster", isOn: $winter.options.background)
+            }
             LoginControl()
             Divider()
             HStack {
@@ -256,12 +335,20 @@ struct Controls: View {
                 Spacer()
                 Button("Çıkış") { NSApp.terminate(nil) }
             }
+            if seenBuild != build {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Yenilikler").bold()
+                    Text("Kızak 3–5 dakikada bir geçer. Güçlü Mac’te efektler arka planda sürer. Ekranı doldur modunda hediyeleri fareyle dağıt.")
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button("Tamam") { seenBuild = build }
+                }.font(.caption).padding(10).background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+            }
             Text("che studios").font(.caption.bold()).foregroundStyle(.secondary)
         }
         .toggleStyle(.switch)
         .tint(.red)
         .padding(20)
-        .frame(width: 322)
+        .frame(width: 346)
     }
 }
 

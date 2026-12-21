@@ -11,10 +11,10 @@ Snow falls across your ChatGPT window. Frost gathers at the corners of the messa
 | Platform | Download | Get started |
 | --- | --- | --- |
 | Windows 10 / 11 | [Windows EXE](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.2/che-Winter-Windows.exe) | Save the file in a permanent folder and open it. Requires .NET Framework 4.8. |
-| macOS 13+ | [Mac DMG](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.3/che-Winter-macOS.dmg) | Drag che Winter into Applications. Open it and look for the snowflake in the menu bar. |
+| macOS 13+ | [Mac DMG](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.4/che-Winter-macOS.dmg) | Drag che Winter into Applications. Open it and look for the snowflake in the menu bar. |
 | Chrome / Edge | [Extension ZIP](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview/che-Winter-Chrome-Edge.zip) | Unzip, open Manage Extensions, enable developer mode and choose Load unpacked. Select the folder containing manifest.json and reload chatgpt.com. |
 
-**Mac Preview 2** adds gift piles and an optional candy cane beside your pointer. Open the snowflake menu and select **Güçlü Mac**. Quit the old app before replacing it in Applications.
+**Mac Preview 3** opens settings on first launch. Open the ChatGPT desktop app and click **ChatGPT’de karı ve kızağı dene** to enable snow and summon the sleigh. Open the snowflake menu and select **Güçlü Mac**. Quit the old app before replacing it in Applications.
 
 **Windows Preview 2** updates manually. Quit from the tray and replace the EXE in place. Enable **Gelişmiş → Güçlü PC modu** for gifts and the optional candy cane cursor.
 

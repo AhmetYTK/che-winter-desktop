@@ -4,7 +4,7 @@ ChatGPT’nin Mac uygulamasına kar, buz ve hediyeler bırakan bir kızak ekler.
 
 ## Denemek için
 
-[Hazır DMG paketini indir](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.3/che-Winter-macOS.dmg) veya Xcode kurulu bir Mac’te proje kökünden `bash macos/build.sh` çalıştır. Betik testlerden sonra `dist/che-Winter-macOS.dmg` oluşturur. Disk görüntüsünü aç, che Winter’ı Uygulamalar’a sürükle ve başlat. Ayarlar menü çubuğundaki kar tanesinde.
+[Hazır DMG paketini indir](https://github.com/AhmetYTK/che-winter-desktop/releases/download/v0.11.0-preview.4/che-Winter-macOS.dmg) veya Xcode kurulu bir Mac’te proje kökünden `bash macos/build.sh` çalıştır. Betik testlerden sonra `dist/che-Winter-macOS.dmg` oluşturur. Disk görüntüsünü aç, che Winter’ı Uygulamalar’a sürükle ve başlat. Ayarlar menü çubuğundaki kar tanesinde.
 
 Her oturumda otomatik açılması için kar tanesi menüsünde **Oturum açınca başlat** seçeneğini aç. Mac onay isterse Sistem Ayarları’nda Giriş Öğeleri bölümünden izin ver.
 
@@ -17,9 +17,13 @@ Her oturumda otomatik açılması için kar tanesi menüsünde **Oturum açınca
 
 Efektler yerel çalışır. Ekran görüntüsü alınmaz, mesajlar ve tuşlar kaydedilmez. Otomatik güncelleme yoktur.
 
-## Preview 2
+## Preview 3
 
-Güncellemek için önce menü çubuğundaki kar tanesinden Çıkış’ı seç. Yeni uygulamayı eskisinin üzerine kopyala. Buzlanmayı kullanıyorsan gerekirse Erişilebilirlik iznini yeniden kontrol et.
+Güncellemeden önce her eski kar tanesi simgesinden Çıkış’ı seç. Yeni sürümü Uygulamalar’a sürüklerken eski kopyayı değiştir. Numaralı eski kopyalar varsa onları başlatma. Tek kopya koruması Preview 3 ile başlar.
+
+İlk açılışta ayarlar görünür. ChatGPT masaüstü uygulamasında bir sohbet aç ve **ChatGPT’de karı ve kızağı dene** düğmesine bas. Bu işlem kış temasını, karı ve kızağı açar. Pencere küçükse büyüt, Dock’a indirdiysen geri getir. Ayarları kapattıktan sonra menü çubuğundaki kar tanesinden tekrar açabilirsin.
+
+## Hediye modu
 
 Kızak 3–5 dakikada bir görünür. Kar tanesinden **Güçlü Mac**’i seçersen ChatGPT arka planda görünürken efektler aynı hızda sürer. Pencereyi küçültünce efektler gizlenir.
 

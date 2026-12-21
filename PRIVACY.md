@@ -1,6 +1,6 @@
 # che Winter · İzinler ve gizlilik
 
-Bu açıklama [Windows Preview 2](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview.2) ve [v0.11.0 Preview](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) indirmeleri için geçerlidir. [English](#english)
+Bu açıklama [Windows Preview 5](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview.5) ve [v0.11.0 Preview](https://github.com/AhmetYTK/che-winter-desktop/releases/tag/v0.11.0-preview) indirmeleri için geçerlidir. [English](#english)
 
 **Sohbetler.** che Winter mesaj metinlerini, fotoğraf içeriklerini ve klavye girişlerini kaydetmez. Ekran görüntüsü almaz. Efektler cihazında çalışır. ChatGPT’nin kendi veri işleme süreçleri devam eder.
 
@@ -16,7 +16,7 @@ Bu açıklama [Windows Preview 2](https://github.com/AhmetYTK/che-winter-desktop
 
 ## English
 
-This notice covers Windows Preview 2 and the v0.11.0 Preview downloads. Effects run locally. che Winter does not read chat text, capture screenshots, log keystrokes or send your conversations to a server. These downloads have no analytics, ads or automatic updates. GitHub handles downloads, and ChatGPT continues to process your requests under its own policies.
+This notice covers Windows Preview 5 and the v0.11.0 Preview downloads. Effects run locally. che Winter does not read chat text, capture screenshots, log keystrokes or send your conversations to a server. These downloads have no analytics, ads or automatic updates. GitHub handles downloads, and ChatGPT continues to process your requests under its own policies.
 
 - **Chrome and Edge** grant page access on chatgpt.com. The script locates the composer, watches structural changes and adds effects. Preferences use local extension storage. Remove the extension and reload the tab to stop it.
 - **Windows** checks process names, window geometry and, when needed, a window title. Frost uses UI Automation. The optional “Fill window” and candy cane effects check the current pointer position. It never writes positions to disk or sends them anywhere. The optional candy cane temporarily replaces the shared Windows arrow while hovering over ChatGPT and restores it on leave. If the app is forcibly terminated, reapply your pointer scheme in Control Panel → Mouse → Pointers if needed. Settings and diagnostics stay local. Disable launch at login before deleting the portable EXE.

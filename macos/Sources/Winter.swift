@@ -108,7 +108,7 @@ final class Winter: ObservableObject {
         options = demo
         pendingFlight = true
         app.unhide()
-        app.activate(options: [.activateIgnoringOtherApps])
+        app.activate(options: [])
         refresh()
     }
 

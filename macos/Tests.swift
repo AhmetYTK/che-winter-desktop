@@ -73,8 +73,21 @@ struct Tests {
         let fixture = NSWindow(contentRect: NSRect(x: 30, y: 40, width: 620, height: 420),
                                styleMask: [.borderless], backing: .buffered, defer: false)
         fixture.orderFrontRegardless()
-        let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as! [[String: Any]]
-        precondition(Target.find(pid: getpid(), windows: windows)?.number == fixture.windowNumber)
+        // AppKit ordering is asynchronous with respect to the Quartz window list.
+        fixture.display()
+        var detected: Target?
+        var ownWindows = [[String: Any]]()
+        for _ in 0..<40 {
+            CATransaction.flush()
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
+            let windows = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as! [[String: Any]]
+            ownWindows = windows.filter { ($0[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == getpid() }
+            detected = Target.find(pid: getpid(), windows: windows)
+            if detected?.number == fixture.windowNumber { break }
+        }
+        if detected?.number != fixture.windowNumber {
+            fatalError("Missing window \(fixture.windowNumber) in \(ownWindows)")
+        }
         print("Actual Quartz window discovery and snow animation passed")
         var visible = true
         let controller = Winter { _ in

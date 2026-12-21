@@ -3,7 +3,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 extension = Path(__file__).resolve().parent / "extension"
 with tempfile.TemporaryDirectory() as profile, sync_playwright() as playwright:
@@ -22,8 +22,7 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as playwright:
         extension_id = session.send("Extensions.loadUnpacked", {"path": str(extension)})["id"]
         popup = context.new_page()
         popup.goto(f"chrome-extension://{extension_id}/popup.html")
-        popup.locator("#enabled").wait_for()
-        popup.wait_for_function("document.querySelector('#enabled').checked")
+        expect(popup.locator("#enabled")).to_be_checked()
         page.bring_to_front()
         page.on("pageerror", lambda error: print(error))
         page.route("**/*", lambda route: route.fulfill(

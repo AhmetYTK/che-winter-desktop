@@ -10,6 +10,7 @@ final class GiftPile {
     private var rows = 0
     private var filling = false
     private var composer: CGRect?
+    private var settlingUntil = 0.0
     private var lastPoint: CGPoint?
     private var debris = [CALayer]()
     private(set) var count = 0
@@ -82,6 +83,7 @@ final class GiftPile {
         motion.toValue = NSValue(point: end)
         motion.duration = max(0.12, sqrt(Double(abs(source.y - end.y)) / 650))
         motion.timingFunction = CAMediaTimingFunction(name: .easeIn)
+        settlingUntil = max(settlingUntil, CACurrentMediaTime() + motion.duration + 0.1)
         box.position = end
         box.add(motion, forKey: "fall")
     }
@@ -89,6 +91,7 @@ final class GiftPile {
     func sweep(to point: CGPoint?) {
         defer { lastPoint = point }
         guard filling, let point, count > 0 else { return }
+        if point == lastPoint && CACurrentMediaTime() > settlingUntil { return }
         let start = lastPoint ?? point
         let dx = point.x - start.x, dy = point.y - start.y
         let radius: CGFloat = 88
@@ -143,6 +146,7 @@ final class GiftPile {
     }
 
     func prune() {
+        guard !debris.isEmpty else { return }
         debris.removeAll { box in
             guard box.animation(forKey: "throw") == nil else { return false }
             box.removeFromSuperlayer()

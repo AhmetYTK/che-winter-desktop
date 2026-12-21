@@ -60,9 +60,9 @@ struct Tests {
         for _ in 0..<110 { pile.drop(from: CGPoint(x: 150, y: 300)) }
         precondition(pile.count == 100)
         pile.layer.sublayers?.forEach { $0.removeAllAnimations() }
-        pile.sweep(to: CGPoint(x: 0, y: 18))
+        pile.sweep(to: CGPoint(x: -100, y: 18))
         pile.sweep(to: CGPoint(x: 359, y: 18))
-        precondition(pile.count == 70)
+        precondition(pile.count == 70, "Expected 70 remaining, got \(pile.count)")
         pile.clear()
         precondition(pile.count == 0 && (pile.layer.sublayers ?? []).isEmpty)
         print("Migration, performance, stacking, composer clearance and pointer sweep passed")
